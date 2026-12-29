@@ -413,7 +413,7 @@ $("cp").onclick=async()=>{const text=$("fb").value.trim(),who=$("who").value.tri
 async function copy(t){try{await navigator.clipboard.writeText(t);$("fout").textContent="Copied. Paste it into a text to whoever sent you this."}catch(e){$("fb").value=t;$("fb").select();$("fout").textContent="Selected above. Copy it into a text to whoever sent you this."}}
 $("fopen").onclick=()=>{sum2="";$("fout").textContent="";$("dslot").append($("fbk"));$("fdlg").showModal();$("fdlg").scrollTop=0;hit("feedback/opened")};
 $("fx").onclick=()=>$("fdlg").close();
-$("share").onclick=async()=>{const x=DAYS[day-1],text="“"+nice(x.cut)+"” Charles Spurgeon",url="https://ironpulpit.com/";
+$("share").onclick=async()=>{const x=DAYS[day-1],text="“"+nice(x.cut)+"” Charles Spurgeon",url="https://ironpulpit.com/?from=share";
   if(navigator.share){try{await navigator.share({title:"Iron Pulpit",text,url});hit("shared/"+sn())}catch(e){}return}
   try{await navigator.clipboard.writeText(text+"\n"+url);$("shout").textContent="Copied. Paste it into a text.";hit("shared/"+sn())}catch(e){$("shout").textContent="Send him this link: ironpulpit.com"}};
 $("hm").onclick=()=>{show("home");pickDay(Math.min(DAYS.length,(DAYS.find(d=>!done["spurgeon:"+d.n])||{n:1}).n))};
@@ -427,6 +427,8 @@ document.addEventListener("click",e=>{const k=e.target.closest("[data-k]");if(k)
 document.addEventListener("visibilitychange",()=>{if(S&&S.run&&document.visibilityState==="visible"){tick();lockOn()}});
 $("hear").onclick=()=>{$("intro").hidden=true;hit("intro/passed");if(D){cfg.mode="listen";setup();start()}};$("introx").onclick=()=>{$("intro").hidden=true};$("why").onclick=()=>{$("intro").hidden=false;$("intro").scrollTop=0};$("intro").hidden=true;
 if(Object.keys(done).length)hit("visit/returning-after-a-finish");
+/* Links sent with the Share button carry ?from=share: count the visit, then clean the address. */
+if(new URLSearchParams(location.search).get("from")==="share"){hit("visit/from-a-shared-link");try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}
 try{speechSynthesis.getVoices()}catch(e){}
 pickDay((DAYS.find(d=>!done["spurgeon:"+d.n])||{n:1}).n);
 }
