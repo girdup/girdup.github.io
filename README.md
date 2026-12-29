@@ -2,7 +2,7 @@
 
 A workout timer that preaches: Charles Spurgeon's sermons, read aloud in time with your workout.
 
-Live at https://girdup.github.io/
+Live at https://ironpulpit.com/
 
 - Sermons by Charles Spurgeon (public domain), abridged. Scripture is the King James Version.
 - Engravings by Gustave Doré, 1866 (public domain).
