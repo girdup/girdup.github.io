@@ -130,6 +130,7 @@ h1,h2,h3,p{margin:0}
 #fbk h2{margin-bottom:14px}#fbk label{display:block;margin-top:16px;font-weight:700}#fbk .pick{margin:10px 0}#fbk .pick button{flex:1}#fbk .alt{background:var(--ink);color:#0a0a0a;min-height:60px;font-size:18px}#fbk .alt:disabled{opacity:.6}#fout{min-height:24px;margin:12px 0 20px;color:var(--ink)}
 #fbk textarea,#fbk input{display:block;width:100%;margin-top:8px;padding:12px;background:var(--soft);color:var(--ink);border:1px solid #4b4b4b;border-radius:0;font:inherit;font-size:16px}#fbk textarea{min-height:120px}
 dialog{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:12px 0 40px;border:0;background:var(--paper);color:var(--ink);overflow:auto}
+dialog.ask{width:min(360px,calc(100% - 36px));height:fit-content;margin:auto;padding:24px 20px 20px;border:1px solid #4b4b4b}.ask::backdrop{background:#000b}.ask .big{font-size:52px}.ask p{margin-top:12px;color:var(--quiet)}.ask .go{position:static}
 .alt{width:100%;min-height:54px;margin-top:10px;border:1px solid var(--ink);font-weight:700}
 #fin .go{position:static}
 @media(max-height:700px){.num{font-size:clamp(130px,40vw,200px)}.say p{font-size:20px}.dial #lab{font-size:34px}}
@@ -158,7 +159,7 @@ dialog{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:12
   </section>
   <section class="more"><div class="col"><h2 class="big">Ten sermons.<br>No soft ones.</h2><ul id="list"></ul>
     <button class="alt" id="fopen">Leave feedback</button>
-    <button class="lnk" id="why">Why they burned his sermons</button><p class="src">Engravings by Gustave Doré, 1866. Headlines are ours; the lines under them are Spurgeon’s own words. Sermons by Charles Spurgeon (public domain), abridged to fit your workout. Prayers and daily focus are written from the same sermon. Scripture is the King James Version. Recorded narration uses an AI voice. This site counts visits and workouts anonymously, with no cookies. Feedback you send goes to us through Formspree.</p></div></section>
+    <button class="lnk" id="why">Why they burned his sermons</button><p class="src">Engravings by Gustave Doré, 1866. Headlines are ours; the lines under them are Spurgeon’s own words. Sermons by Charles Spurgeon (public domain), abridged to fit your workout; the shortest workouts use a retelling in plain words. Prayers and daily focus are written from the same sermon. Scripture is the King James Version. Recorded narration uses an AI voice. This site counts visits and workouts anonymously, with no cookies. Feedback you send goes to us through Formspree.</p></div></section>
 </main>
 <main id="ses" class="pray" hidden><div id="bg" class="plate"></div>
   <div class="col head"><button id="x">End</button><span id="stitle"></span><button id="rd" aria-pressed="false">Read</button></div>
@@ -185,11 +186,12 @@ dialog{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:12
   <button class="go" id="hm">Back to sermons</button>
 </div></main>
 <dialog id="fdlg" aria-label="Leave feedback"><div class="col"><button class="lnk" id="fx">Close</button><div id="dslot"></div></div></dialog>
+<dialog id="edlg" class="ask" aria-labelledby="eh"><h2 class="big" id="eh">End it here?</h2><p>Your workout is paused. If you end it, you lose your place.</p><button class="go" id="ekeep">Keep going</button><button class="alt" id="eend">End workout</button></dialog>
 <audio id="aV" playsinline></audio><audio id="aC" playsinline></audio><audio id="aB" playsinline loop></audio>
 <script>window.GC="girdup";window.FB="https://formspree.io/f/meaknpgn"</script>
 <script>
 {
-const DAYS=[{"n": 1, "title": "The heavenly race", "ref": "1 Corinthians 9:24", "where": "Preached from the grandstand at Epsom racecourse, June 1858", "rec": true, "hook": "You live for applause", "cut": "The esteem of men is not worth the looking after.", "art": "A rider crossing a dark ridge at dusk"}, {"n": 2, "title": "Conflict with Satan", "ref": "Luke 9:42", "where": "Preached at New Park Street Chapel, August 1856", "rec": true, "hook": "The devil knows your Bible", "cut": "The devil is very sound in divinity.", "art": "A winged angel over a fallen army"}, {"n": 3, "title": "The fainting warrior", "ref": "Romans 7:24-25", "where": "Preached at the Surrey Gardens Music Hall, January 1859", "rec": true, "hook": "You are at war with yourself", "cut": "Do not despise the Christian because he is in the conflict, despise yourself because you are out of it.", "art": "Men clinging to the last rock in the flood"}, {"n": 4, "title": "Turning back in battle", "ref": "Psalm 78:9", "where": "Preached at the Metropolitan Tabernacle", "rec": true, "hook": "Armed. Trained. They ran.", "cut": "Now, if the Christian soldier never fights, of what good is he at all?", "art": "Horses and soldiers falling in battle"}, {"n": 5, "title": "Daniel's courage", "ref": "Daniel 6:10", "where": "Preached at the Metropolitan Tabernacle, June 1868", "rec": true, "hook": "Pray anyway", "cut": "The devil never gives up on us—do not quit fighting him.", "art": "Daniel standing among lions"}, {"n": 6, "title": "Gethsemane", "ref": "Luke 22:44", "where": "Preached at the Metropolitan Tabernacle, February 1863", "rec": true, "hook": "He sweat blood. What's your excuse?", "cut": "None of you should say, 'I could not help it; I was tempted.'", "art": "Christ praying in Gethsemane"}, {"n": 7, "title": "The joy of the Lord", "ref": "Nehemiah 8:10", "where": "Preached at the Metropolitan Tabernacle, December 1871", "rec": true, "hook": "Joy is not soft", "cut": "The man full of joy within is quiet, he bides his time and croucheth in the fulness of his strength.", "art": "Three men standing unharmed in the furnace"}, {"n": 8, "title": "Strength for each day", "ref": "Deuteronomy 33:25", "where": "Preached at the Surrey Gardens Music Hall, August 1858", "rec": true, "hook": "You're weaker than you think", "cut": "It is our weakness that has made room for God to give us such a promise as this.", "art": "Samson pulling down the temple"}, {"n": 9, "title": "Enduring to the end", "ref": "Matthew 10:22", "where": "Preached at the Metropolitan Tabernacle, February 1864", "rec": true, "hook": "Everyone starts. Few finish.", "cut": "In such a country as this, the most of men have at least one religious spasm in their lives.", "art": "The stoning of Stephen"}, {"n": 10, "title": "The last battle", "ref": "1 Corinthians 15:56-57", "where": "Preached at Exeter Hall, May 1855", "rec": true, "hook": "You will die", "cut": "There is no passage from this world into another without death.", "art": "Death on the pale horse"}];
+const DAYS=[{"n": 1, "title": "The heavenly race", "ref": "1 Corinthians 9:24", "where": "Preached from the grandstand at Epsom racecourse, June 1858", "rec": true, "hook": "You live for applause", "cut": "The esteem of men is not worth the looking after.", "art": "A rider crossing a dark ridge at dusk"}, {"n": 2, "title": "Conflict with Satan", "ref": "Luke 9:42", "where": "Preached at New Park Street Chapel, August 1856", "rec": true, "hook": "The devil knows your Bible", "cut": "The devil is very sound in divinity.", "art": "A winged angel over a fallen army"}, {"n": 3, "title": "The fainting warrior", "ref": "Romans 7:24-25", "where": "Preached at the Surrey Gardens Music Hall, January 1859", "rec": true, "hook": "You are at war with yourself", "cut": "Do not despise the Christian because he is in the conflict, despise yourself because you are out of it.", "art": "Men clinging to the last rock in the flood"}, {"n": 4, "title": "Turning back in battle", "ref": "Psalm 78:9", "where": "Preached at the Metropolitan Tabernacle", "rec": true, "hook": "Armed. Trained. They ran.", "cut": "Now, if the Christian soldier never fights, of what good is he at all?", "art": "Horses and soldiers falling in battle"}, {"n": 5, "title": "Daniel's courage", "ref": "Daniel 6:10", "where": "Preached at the Metropolitan Tabernacle, June 1868", "rec": true, "hook": "Pray anyway", "cut": "The devil never gives up to us; do not give up to him.", "art": "Daniel standing among lions"}, {"n": 6, "title": "Gethsemane", "ref": "Luke 22:44", "where": "Preached at the Metropolitan Tabernacle, February 1863", "rec": true, "hook": "He sweat blood. What's your excuse?", "cut": "None of you should say, 'I could not help it; I was tempted.'", "art": "Christ praying in Gethsemane"}, {"n": 7, "title": "The joy of the Lord", "ref": "Nehemiah 8:10", "where": "Preached at the Metropolitan Tabernacle, December 1871", "rec": true, "hook": "Joy is not soft", "cut": "The man full of joy within is quiet, he bides his time and croucheth in the fulness of his strength.", "art": "Three men standing unharmed in the furnace"}, {"n": 8, "title": "Strength for each day", "ref": "Deuteronomy 33:25", "where": "Preached at the Surrey Gardens Music Hall, August 1858", "rec": true, "hook": "You're weaker than you think", "cut": "It is our weakness that has made room for God to give us such a promise as this.", "art": "Samson pulling down the temple"}, {"n": 9, "title": "Enduring to the end", "ref": "Matthew 10:22", "where": "Preached at the Metropolitan Tabernacle, February 1864", "rec": true, "hook": "Everyone starts. Few finish.", "cut": "In such a country as this, the most of men have at least one religious spasm in their lives.", "art": "The stoning of Stephen"}, {"n": 10, "title": "The last battle", "ref": "1 Corinthians 15:56-57", "where": "Preached at Exeter Hall, May 1855", "rec": true, "hook": "You will die", "cut": "There is no passage from this world into another without death.", "art": "Death on the pale horse"}];
 const $=i=>document.getElementById(i),aV=$("aV"),aC=$("aC"),aB=$("aB");
 /* Progress saved under the app's first name carries over. */
 try{for(const k of Object.keys(localStorage))if(k.startsWith("girdup.")){const n="ironpulpit."+k.slice(7);if(localStorage.getItem(n)===null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}catch(e){}
@@ -247,13 +249,14 @@ function setup(){store.set("cfg2",cfg);const m=cfg.mode;
    (PICKS[m]||[]).map(([k,l,o])=>`<div class="row"><span>${l}</span><span class="pick" role="group" aria-label="${l}">${btns(k,o,cfg[k])}</span></div>`).join("");
   $("kw").textContent={walk:"Walk",listen:"Listen",lift:"Lift",rounds:"Work"}[m];$("kr").hidden=m==="walk"||m==="listen";
   if(!D)return;const B=plan(),v=fit(edition(voiced(B)),voiced(B));
-  $("mt").textContent=(m==="lift"?"About ":"")+Math.round(total(B)/60)+" min in all";$("ms").textContent=Math.max(1,Math.round(Math.min(voiced(B),sum(v))/60))+" min of sermon";
+  $("mt").textContent=(m==="lift"?"About ":"")+Math.round(total(B)/60)+" min in all";$("ms").textContent=Math.max(1,Math.round(Math.min(voiced(B),sum(v))/60))+(D.short.length&&edition(voiced(B))===D.short?" min short retelling":" min of sermon");
   $("strip").innerHTML=strip(B);
-  const rec=v.every(p=>p.f);$("voice").textContent=rec?"Recorded narration. Headphones in.":"This one uses your phone's own voice for now. Keep the screen on.";}
+  const rec=v.every(p=>p.f);$("voice").textContent=rec?(edition(voiced(B))===D.short?"This one is too short for the sermon itself, so you get a short retelling. Add time to hear it in his own words.":"Recorded narration. Headphones in."):"This one uses your phone's own voice for now. Keep the screen on.";}
+let early=0;const first=()=>{const t=voiced(plan()),p=fit(edition(t),t)[0];return p&&p.f};
 async function pickDay(n,top){day=n;const x=DAYS[n-1];$("art").style.backgroundImage=`url(${im(n)})`;$("art").setAttribute("aria-label",x.art);$("hday").textContent="Sermon "+n+" of "+DAYS.length;$("htitle").textContent=x.hook;$("htitle").style.fontSize=x.hook.length>25?"clamp(60px,18.5vw,100px)":"";$("hcut").textContent="“"+x.cut+"”";$("hwhere").textContent=x.title+". "+x.where+".";
   $("list").innerHTML=DAYS.map(d=>`<li><button data-day="${d.n}" aria-current="${d.n===n}"><img src="${im(d.n,1)}" alt="" loading="lazy"><span><b>${esc(d.hook)}</b><small>${esc(d.title)}, ${esc(d.ref)}</small></span><span class="s">${done["spurgeon:"+d.n]?"Done":d.rec?"Narrated":""}</span></button></li>`).join("");
   if(top)scrollTo({top:0,behavior:"smooth"});D=null;setup();$("go").disabled=true;
-  try{const d=await load(n);if(day!==n)return;D=d;if(d.open[0].f)blob(d.open[0].f).catch(()=>{});$("go").disabled=false;setup()}catch(e){$("voice").textContent="Couldn't load this sermon. Check your signal and tap it again below."}}
+  try{const d=await load(n);if(day!==n)return;D=d;if(d.open[0].f)blob(d.open[0].f).catch(()=>{});$("go").disabled=false;setup();clearTimeout(early);early=setTimeout(()=>{if(D!==d||S||(navigator.connection||{}).saveData)return;const f=first();if(f)blob(f).catch(()=>{})},2500)}catch(e){$("voice").textContent="Couldn't load this sermon. Check your signal and tap it again below."}}
 function show(id){for(const s of ["home","ses","fin"])$(s).hidden=s!==id;if(id!=="ses")scrollTo(0,0)}
 
 /* Anonymous counting (GoatCounter: no cookies, no personal details). Off unless the live build sets window.GC. Only fixed names are sent, never what someone types. */
@@ -268,15 +271,15 @@ const blobs={};const blob=u=>blobs[u]||(blobs[u]=fetch(u).then(r=>{if(!r.ok)thro
 const urlOf=u=>(blobs[u]&&blobs[u].url)||u;
 function note(e,x){log.push([+(S?S.t:0).toFixed(1),e,x])}
 function start(){const B=plan();const rt=voiced(B),pool=edition(rt).slice();
-  S={B,i:-1,at:0,t:0,run:true,last:Date.now(),voice:null,cues:[],cue:false,pool,q:[],qi:0,ui:0,src:null,heard:0,quiet:false,rec:[...D.open,...D.focus,...D.close,...fit(pool,rt)].every(p=>p.f)};
+  S={B,i:-1,at:0,t:0,run:true,last:Date.now(),voice:null,cues:[],cue:false,pool,short:edition(rt)===D.short,q:[],qi:0,ui:0,src:null,heard:0,wait:false,f1:(fit(pool,rt)[0]||{}).f,quiet:false,rec:[...D.open,...D.focus,...D.close,...fit(pool,rt)].every(p=>p.f)};
   ["bell","bells","tick"].forEach(n=>blob("audio/"+n+".mp3").catch(()=>{}));
   if(S.rec)(async()=>{const me=S;for(const u of new Set([...D.open,...fit(pool,rt)].map(p=>p.f))){if(S!==me)return;try{await blob(u)}catch(e){}}})();
   $("bg").style.backgroundImage=`url(${im(day)})`;$("stitle").textContent=DAYS[day-1].title;$("live").innerHTML=strip(B,true);$("pp").innerHTML=PAUSE;
   aB.src="audio/bed.mp3";aB.play().catch(()=>{});aV.src="audio/bed.mp3";aV.play().then(()=>{if(S&&!S.voice)aV.pause()}).catch(()=>{});
   hit("start/"+cfg.mode,"start/"+sn(),S.rec?"voice/recorded":"voice/phone");show("ses");reading(false);media();lockOn();clearInterval(timer);timer=setInterval(tick,100);enter(0)}
 async function lockOn(){try{wake=await navigator.wakeLock.request("screen")}catch(e){}}
-function media(){if(!("mediaSession" in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:DAYS[day-1].title,artist:"Charles Spurgeon",album:"Iron Pulpit"})}catch(e){}
-  const h=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}};h("play",()=>S&&!S.run&&toggle());h("pause",()=>S&&S.run&&toggle());h("nexttrack",()=>S&&advance());h("previoustrack",()=>S&&again())}
+function media(){if(!("mediaSession" in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:DAYS[day-1].title,artist:S&&S.pool&&S.short?"A retelling of Charles Spurgeon":"Charles Spurgeon",album:"Iron Pulpit"})}catch(e){}
+  const h=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}};h("play",()=>S&&!S.run&&toggle());h("pause",()=>S&&S.run&&toggle());h("nexttrack",()=>S&&skip());h("previoustrack",()=>S&&again())}
 const cur=()=>S.B[S.i];
 function remain(){const b=cur();return b.dur?b.dur-S.at:Infinity}
 /* speaking time still ahead, less a little for the silences the bell forces */
@@ -301,14 +304,19 @@ aC.addEventListener("ended",cueDone);
 /* Start the next phrase only if it can finish before the next bell. */
 function pump(){if(!S||!S.run||S.voice||S.cue||S.cues.length)return;const b=cur();if(!b.src)return;
   if(b.src!==S.src)return;const p=S.q[S.qi];
-  if(!p){if(!b.dur)enter(S.i+1);else if(!S.quiet){S.quiet=true;note("quiet","sermon finished");paint()}return}
+  if(!p){if(!b.dur){if(S.src==="open"&&S.rec&&!ready())return;enter(S.i+1)}else if(!S.quiet){S.quiet=true;note("quiet","sermon finished");paint()}return}
   const d=p.d[S.ui];if(b.dur&&S.at>1&&d>remain()+1.2){if(!S.hold){S.hold=true;note("hold",+remain().toFixed(1))}return}
   S.hold=false;speak(p,S.ui)}
-function speak(p,u){S.voice={p,u,d:p.d[u],t0:Date.now()};note("say",p.u[u].slice(0,40));line(p,u);
+/* Slow signal: hold here at the end of the prayer, up to 45 seconds, instead of starting a silent walk. */
+function ready(){const f=S.f1;if(!f||S.gave||(blobs[f]&&blobs[f].url))return true;
+  if(!S.w0){S.w0=Date.now();const me=S;note("wait",f);blob(f).catch(()=>{me.gave=true});$("line").textContent="Loading the sermon. Your clock starts when it's ready."}
+  return Date.now()-S.w0>45000}
+const held=()=>S.wait&&(cfg.mode==="walk"||cfg.mode==="listen"||!cur().dur);
+function speak(p,u){S.wait=false;S.voice={p,u,d:p.d[u],t0:Date.now()};note("say",p.u[u].slice(0,40));line(p,u);
   if(S.rec){const s=p.s[u][0];if(S.file!==p.f){const u=blobs[p.f]&&blobs[p.f].url,me=S,v=S.voice;
-      if(!u){S.file=null;aV.pause();blob(p.f).then(()=>{if(S===me&&S.voice===v){v.t0=Date.now();speakRec(p,s)}}).catch(()=>{if(S===me&&S.voice===v&&S.run){$("line").textContent="Lost the signal. Press play to try again.";toggle()}});return}}
+      if(!u){S.file=null;aV.pause();S.wait=true;note("wait",p.f);if(held())$("line").textContent="Loading the next part. The clock is waiting for it.";blob(p.f).then(()=>{if(S===me&&S.voice===v){v.t0=Date.now();S.wait=false;line(p,S.voice.u);speakRec(p,s)}}).catch(()=>{if(S===me&&S.voice===v&&S.run){S.wait=false;$("line").textContent="Lost the signal. Press play to try again.";toggle()}});return}}
     speakRec(p,s)}
-  else{speechSynthesis.cancel();const x=new SpeechSynthesisUtterance(p.u[u].replace(/^[IVX]+\.\s+/,""));const v=phone();if(v)x.voice=v;x.rate=.96;const me=S.voice;S.utt=x;
+  else{speechSynthesis.cancel();const x=new SpeechSynthesisUtterance(p.u[u].replace(/^([IVX]+|\d)\.\s+/,""));const v=phone();if(v)x.voice=v;x.rate=.96;const me=S.voice;S.utt=x;
     x.onend=()=>{if(S&&S.voice===me)said()};x.onerror=()=>setTimeout(()=>{if(S&&S.voice===me)said()},Math.max(0,me.d*1000-(Date.now()-me.t0)));speechSynthesis.speak(x)}}
 function speakRec(p,s){if(S.file!==p.f){S.file=p.f;aV.src=blobs[p.f].url;aV.currentTime=s}
   else if(aV.paused||Math.abs(aV.currentTime-s)>.6)aV.currentTime=s;
@@ -317,27 +325,40 @@ function phone(){const v=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lan
 function said(){const {p,u}=S.voice;S.heard+=p.d[u];S.voice=null;S.ui=u+1;
   if(S.ui>=p.u.length){S.ui=0;S.qi++;if(S.src==="read"){S.pool=S.pool.slice(S.pool.indexOf(p)+1);refit()}}
   cuePump();const was=S&&S.voice;pump();if(S&&!was&&!S.voice&&S.rec)aV.pause()}
-function cancelVoice(){if(!S.voice)return;S.voice=null;if(S.rec)aV.pause();else speechSynthesis.cancel()}
+function cancelVoice(){S.wait=false;if(!S.voice)return;S.voice=null;if(S.rec)aV.pause();else speechSynthesis.cancel()}
 aV.addEventListener("timeupdate",()=>S&&S.rec&&voiceCheck());
 aV.addEventListener("ended",()=>{if(S&&S.rec&&S.voice)said()});
 function voiceCheck(){const v=S.voice;if(v&&S.file===v.p.f&&!aV.seeking&&aV.currentTime>=v.p.s[v.u][1]+.03)said()}
-function tick(){if(!S)return;const now=Date.now(),dt=Math.min(5,(now-S.last)/1000);S.last=now;if(!S.run)return;
+function tick(){if(!S)return;const now=Date.now(),dt=Math.min(5,(now-S.last)/1000);S.last=now;if(!S.run||held())return;outside(now);if(!S.run)return;
   S.t+=dt;S.at+=dt;if(S.cue&&now>S.cueEnd)cueDone();if(S.rec)voiceCheck();if(!S)return;
   if(S.voice&&!S.rec&&now-S.voice.t0>S.voice.d*3000+4000){speechSynthesis.cancel();said()}
   const b=cur();if(b.turn&&!S.turned&&S.at>=b.turn){S.turned=true;cues("cue-turn")}
   if(b.dur&&S.at>=b.dur){const over=S.at-b.dur;enter(S.i+1);if(S)S.at=over;if(!S)return}
   pump();if(S)paint()}
+/* A call, an alarm or another app stopped the voice. Every pause of our own either clears S.voice or S.run, so this one came from outside.
+   Stop the clock too and say so. If the phone hands the sound back, carry on by itself. */
+function outside(now){const v=S.voice;if(!S.rec||!v||S.file!==v.p.f||!aV.paused||aV.ended||aV.seeking){S.out=0;return}
+  if(!S.out){S.out=now;return}if(now-S.out<700)return;
+  S.out=0;S.ext=true;S.run=false;note("outside",v.p.u[v.u].slice(0,30));aC.pause();face();$("line").textContent="Your phone stopped the sound, so the clock stopped too. Press play to carry on."}
+for(const a of [aV,aB])a.addEventListener("play",()=>{if(S&&S.ext&&!S.run)toggle()});
+/* Skip ahead: on a walk or while listening it moves on one paragraph. In rounds and lifting it goes to the next part of the workout. */
+function skip(){if(!S)return;const b=cur(),p=S.q[S.qi],flow=cfg.mode==="walk"||cfg.mode==="listen";
+  if(p&&b.src===S.src&&(S.src==="close"||S.src==="read"&&flow)){note("skip",S.qi);S.cues=[];cancelVoice();S.hold=false;
+    if(S.src==="read"){S.pool=S.pool.slice(S.pool.indexOf(p)+1);refit()}else{S.qi++;S.ui=0}
+    const q=S.q[S.qi];if(q||S.src==="read"){if(q)line(q,0);pump();paint();return}}
+  advance()}
 function advance(){if(!S)return;S.cues=[];const b=cur();if(b.src!=="read"||cfg.mode==="walk"||cfg.mode==="listen")cancelVoice();enter(S.i+1)}
 function again(){if(!S||!S.src)return;const v=S.voice;cancelVoice();if(v&&(Date.now()-v.t0<2500)&&v.u)S.ui=v.u-1;else if(!v&&S.ui)S.ui--;S.hold=false;if(!S.run)toggle();else if(cur().src)pump();else{const p=S.q[S.qi];if(p)speak(p,S.ui)}}
-function toggle(){if(!S)return;S.run=!S.run;S.last=Date.now();$("pp").innerHTML=S.run?PAUSE:PLAY;$("pp").setAttribute("aria-label",S.run?"Pause":"Play");
+function face(){$("pp").innerHTML=S.run?PAUSE:PLAY;$("pp").setAttribute("aria-label",S.run?"Pause":"Play");try{navigator.mediaSession.playbackState=S.run?"playing":"paused"}catch(e){}}
+function toggle(){if(!S)return;S.run=!S.run;S.last=Date.now();S.out=0;if(S.run&&S.ext&&S.voice)line(S.voice.p,S.voice.u);S.ext=false;face();
   if(S.run){aB.play().catch(()=>{});if(S.cue)aC.play().catch(cueDone);const v=S.voice;if(v){if(S.rec){S.file===v.p.f?aV.play().catch(()=>{}):speak(v.p,v.u)}else speak(v.p,v.u)}else{cuePump();pump()}lockOn()}
-  else{aB.pause();aC.pause();if(S.rec)aV.pause();else{const v=S.voice;S.voice=null;speechSynthesis.cancel();S.voice=v}}
-  try{navigator.mediaSession.playbackState=S.run?"playing":"paused"}catch(e){}}
+  else{aB.pause();aC.pause();if(S.rec)aV.pause();else{const v=S.voice;S.voice=null;speechSynthesis.cancel();S.voice=v}}}
 function halt(){clearInterval(timer);S=null;for(const a of [aV,aC,aB])a.pause();try{speechSynthesis.cancel()}catch(e){}try{wake&&wake.release()}catch(e){}wake=null}
 
 /* ---------- session screen ---------- */
 function line(p,u){$("line").textContent=p.u[u];if(!$("txt").hidden)hilite()}
 function paint(){const b=cur(),rem=b.dur?b.dur-S.at:b.tap?S.at:Math.max(0,b.est-S.at);
+  $("sk").textContent=S.src==="read"&&S.quiet&&!S.q[S.qi]&&(cfg.mode==="walk"||cfg.mode==="listen")?"Go to prayer":"Skip ahead";
   $("lab").textContent=b.move?b.move[1]:b.label;$("num").textContent=b.tap?mmss(Math.floor(S.at)):mmss(rem);
   const n=S.B[S.i+1];$("next").textContent=b.move?b.label+(n?". Next: "+(n.move?n.move[1]:n.k==="pray"?"prayer":n.label.toLowerCase()):""):!n?"":n.move?"Next: "+n.move[1]:n.k==="pray"?"Then a short focus and prayer":b.k==="pray"&&S.i===0?"Get moving. Next: "+n.label.toLowerCase():"Next: "+n.label.toLowerCase();
   if(!S.voice&&(!b.src||S.quiet)&&S.src!=="close"&&$("line").textContent!==D.verse)$("line").textContent=D.verse;
@@ -349,9 +370,9 @@ function hilite(){const v=S.voice,q=S.q;const key=S.src+S.pool.length+q.length;i
 
 const RATES=[["Hit home","Hit home"],["Fine","Fine"],["Dragged","Dragged"]];
 let sum2="",rate="";
-function finish(){const m=cfg.mode,t=S.t,h=S.heard;hit("finish/"+m,"finish/"+sn());halt();done["spurgeon:"+day]=Date.now();store.set("done",done);const x=DAYS[day-1];
+function finish(){const m=cfg.mode,t=S.t,h=S.heard,S0=S.short;hit("finish/"+m,"finish/"+sn());halt();done["spurgeon:"+day]=Date.now();store.set("done",done);const x=DAYS[day-1];
   const third=m==="rounds"?[cfg.rounds,"rounds"]:m==="lift"?[cfg.sets,"sets"]:[Object.keys(done).filter(k=>k.startsWith("spurgeon:")).length+" of "+DAYS.length,"sermons done"];
-  $("tot").innerHTML=[[mmss(t),"total time"],[mmss(h),"of Spurgeon"],third].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join("");
+  $("tot").innerHTML=[[mmss(t),"total time"],[mmss(h),S0?"of sermon, retold":"of Spurgeon"],third].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join("");
   $("fv").textContent="“"+x.cut+"”";$("fv").style.fontSize=x.cut.length>75?"clamp(38px,10.6vw,60px)":"";$("fby").textContent="Charles Spurgeon";$("fday").textContent="Sermon "+day+" of "+DAYS.length;$("card").style.backgroundImage=`url(${im(day)})`;rate="";$("rate").innerHTML=btns("rate",RATES,"");$("fb").value=store.get("draft","");$("fout").textContent="";$("fslot").append($("fbk"));
   sum2=`Iron Pulpit, sermon ${day}: ${x.title}\n${{walk:"Walk",rounds:"Rounds",lift:"Lift",listen:"Listen"}[m]}, ${mmss(t)}`;show("fin")}
 $("fb").value=store.get("draft","");$("who").value=store.get("who","");$("rate").innerHTML=btns("rate",RATES,"");
@@ -367,8 +388,9 @@ async function copy(t){try{await navigator.clipboard.writeText(t);$("fout").text
 $("fopen").onclick=()=>{sum2="";$("fout").textContent="";$("dslot").append($("fbk"));$("fdlg").showModal();$("fdlg").scrollTop=0;hit("feedback/opened")};
 $("fx").onclick=()=>$("fdlg").close();
 $("hm").onclick=()=>{show("home");pickDay(Math.min(DAYS.length,(DAYS.find(d=>!done["spurgeon:"+d.n])||{n:1}).n))};
-$("go").onclick=()=>D&&start();$("x").onclick=()=>{left();halt();show("home")};$("rd").onclick=()=>reading($("txt").hidden);
-$("pp").onclick=toggle;$("sk").onclick=$("set").onclick=advance;$("rew").onclick=again;
+$("go").onclick=()=>D&&start();$("x").onclick=()=>{if(!S)return;S.back=S.run;if(S.run)toggle();$("edlg").showModal()};
+const keep=()=>{$("edlg").close();if(S&&S.back&&!S.run)toggle()};$("ekeep").onclick=keep;$("edlg").oncancel=e=>{e.preventDefault();keep()};$("eend").onclick=()=>{$("edlg").close();left();halt();show("home")};$("rd").onclick=()=>reading($("txt").hidden);
+$("pp").onclick=toggle;$("sk").onclick=skip;$("set").onclick=advance;$("rew").onclick=again;
 document.addEventListener("click",e=>{const k=e.target.closest("[data-k]");if(k){if(k.dataset.k==="rate"){rate=k.dataset.v;hit("rated/"+rate.toLowerCase().replace(/ /g,"-"),"rated/"+sn()+"/"+rate.toLowerCase().replace(/ /g,"-"));$("rate").innerHTML=btns("rate",RATES,rate);return}cfg[k.dataset.k]=k.dataset.v;setup();return}
   const s=e.target.closest("[data-s]");if(s){const [key,,lo,hi,st]=SETS[cfg.mode].find(x=>x[0]===s.dataset.s),d=+s.dataset.d,v=cfg[key];
     const step=st||(v+(d<0?-1:0)<60?(key==="rest"?5:10):v+(d<0?-1:0)<180?15:30);cfg[key]=Math.max(lo,Math.min(hi,v+d*step));const f=s.dataset.s+s.dataset.d;setup();const b=[...document.querySelectorAll("[data-s]")].find(b=>b.dataset.s+b.dataset.d===f);b&&b.focus({preventScroll:true});return}
