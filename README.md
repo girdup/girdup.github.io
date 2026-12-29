@@ -8,3 +8,4 @@ Live at https://girdup.github.io/
 - Engravings by Gustave Doré, 1866 (public domain).
 - Narration is an AI voice.
 - Visits and workouts are counted anonymously with GoatCounter: no cookies, no personal details.
+- Feedback sent from the app goes to its makers through Formspree.
