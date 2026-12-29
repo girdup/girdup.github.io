@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="A workout timer that preaches. Charles Spurgeon's sermons, read aloud in time with your workout.">
 <meta property="og:title" content="Iron Pulpit"><meta property="og:description" content="Train the body. Hear the word. Spurgeon's sermons, timed to your workout.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://ironpulpit.com/"><meta property="og:image" content="https://ironpulpit.com/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ironpulpit.com/"><meta property="og:image" content="https://ironpulpit.com/share.jpg?2"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0a0a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Iron Pulpit">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,13 +30,15 @@ h1,h2,h3,p{margin:0}
 #intro{position:fixed;inset:0;z-index:9;background:#0a0a0a;overflow-y:auto}
 #intro .plate{position:absolute;inset:0;min-height:100%;background-image:linear-gradient(#0a0a0a55,#0a0a0a00 30%,#0a0a0ae0 66%,#0a0a0a 84%),url(img/burn.jpg);background-size:cover;background-position:50% 0}
 #intro .col{position:relative;min-height:100%;display:flex;flex-direction:column;padding-block:calc(env(safe-area-inset-top) + 18px) calc(env(safe-area-inset-bottom) + 18px)}
+#intro .bar{display:flex;justify-content:space-between;align-items:center}#introx{min-height:44px;font-weight:700}
 #intro .big{margin-top:auto;padding-top:30svh;font-size:clamp(78px,24vw,136px)}
 #intro .why{margin-top:16px;font-size:17px;max-width:38ch}
 #intro small{display:block;margin-top:12px;font-size:13px;color:var(--quiet);text-align:center}
 
 /* home */
 .poster{position:relative}
-.poster .plate{height:clamp(440px,74svh,720px)}
+.poster{height:clamp(436px,66svh,720px)}.poster .plate{height:100%}
+.poster.high{height:clamp(470px,74svh,720px)}.poster.high .plate{height:61%}.poster.high::after{background:linear-gradient(#0a0a0a99,#0a0a0a00 22%,#0a0a0a00 38%,#0a0a0a 60.5%)}
 .poster::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0a0a99,#0a0a0a00 22%,#0a0a0a00 38%,#0a0a0ad9 72%,#0a0a0a)}
 .over{position:absolute;inset:0;z-index:1;pointer-events:none}
 .over .col{height:100%;padding-top:calc(env(safe-area-inset-top) + 18px);padding-bottom:10px;display:flex;flex-direction:column}
@@ -44,7 +46,7 @@ h1,h2,h3,p{margin:0}
 .over h1{margin-top:auto;font-size:clamp(72px,22.5vw,122px)}
 .over .cut{margin-top:16px;font:500 20px/1.3 Newsreader,Georgia,serif;max-width:34ch}
 .over .where{margin-top:10px;color:var(--quiet);font-size:14px}
-.setup{padding-block:22px 34px}
+.setup{padding-block:14px 0}
 .modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
 .modes button{min-height:56px;font:400 27px/1 "League Gothic",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;color:#8f8b84;border-bottom:4px solid transparent;margin-bottom:-1px}
 .modes button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
@@ -67,8 +69,8 @@ h1,h2,h3,p{margin:0}
 .keyl{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:14px;color:var(--quiet)}
 .keyl span::before{content:"";display:inline-block;width:11px;height:11px;background:var(--c);margin-right:6px;vertical-align:-1px}
 .keyl .vv::before{background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px)}
-.go{display:flex;justify-content:center;align-items:center;width:100%;min-height:68px;margin-top:22px;background:var(--hot);color:#0a0a0a;font:400 40px/1 "League Gothic",Impact,sans-serif;text-transform:uppercase;position:sticky;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:2}
-#intro .go{position:static}
+.dock{position:sticky;bottom:0;z-index:2;margin:18px -18px 0;padding:12px 18px calc(env(safe-area-inset-bottom) + 12px);background:var(--paper);border-top:1px solid var(--line)}.dock .go{margin:0}@media(max-height:700px){.dock{padding-top:10px;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}.dock .go{min-height:60px}}
+.go{display:flex;justify-content:center;align-items:center;width:100%;min-height:68px;margin-top:22px;background:var(--hot);color:#0a0a0a;font:400 40px/1 "League Gothic",Impact,sans-serif;text-transform:uppercase}
 .go:active{filter:brightness(1.12)}.go:disabled{opacity:.5}
 .voice{margin-top:12px;color:var(--quiet);font-size:14px;text-align:center}
 .more{padding-block:20px calc(env(safe-area-inset-bottom) + 40px)}
@@ -82,7 +84,11 @@ h1,h2,h3,p{margin:0}
 .more li .s{font-size:14px;font-weight:600;color:var(--quiet)}
 .lnk{margin-top:16px;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .src{margin-top:18px;color:var(--quiet);font-size:14px}
-@media(min-width:640px){body{background:#161616}#home{max-width:500px;margin:0 auto;background:var(--paper)}}
+@media(min-width:640px){.over .col,#home .col{max-width:680px}.over .cut{font-size:23px}.dock{margin-inline:0;padding-inline:0}}
+@media(min-width:900px){#home{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(440px,1fr);grid-template-rows:auto 1fr;column-gap:0}
+.poster,.poster.high{grid-row:1/3;position:sticky;top:0;height:100svh}.over .col{max-width:none;padding-inline:40px;padding-bottom:40px}.over h1{font-size:clamp(84px,10vw,170px)!important}.high .over h1{font-size:clamp(76px,7.2vw,124px)!important}
+#home .setup,#home .more .col{max-width:600px;width:100%;margin:0 auto;padding-inline:36px}.setup{padding-top:28px}
+#fin:not([hidden]){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(440px,1fr);padding:0}#fin #card{position:sticky;top:0;height:100svh;min-height:0;max-width:none;width:100%}#fv{font-size:clamp(56px,6vw,104px)!important}#fin>.col{width:100%;padding:40px 36px}}
 
 /* session: work is the plate in the dark; rest turns the same plate to its negative */
 #ses{position:fixed;inset:0;background:#0a0a0a;--t:#f4f1ea;--c:#0a0a0a;color:var(--t);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 10px) 0 calc(env(safe-area-inset-bottom) + 18px)}
@@ -103,18 +109,17 @@ h1,h2,h3,p{margin:0}
 .num{font:400 clamp(190px,64vw,340px)/.78 "League Gothic",Impact,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:14px 0 14px -.02em}
 .dial .next{font-weight:600;font-size:16px;min-height:24px}
 .say{flex:1;overflow:hidden;display:flex;align-items:flex-end;padding-bottom:22px}
-.say p{font:500 clamp(22px,6.2vw,30px)/1.27 Newsreader,Georgia,serif;text-wrap:pretty;max-height:100%;overflow:hidden}
+.say p{font:500 clamp(22px,6.2vw,30px)/1.27 Newsreader,Georgia,serif;text-wrap:pretty;white-space:pre-line;max-height:100%;overflow:hidden}
 .set{width:100%;min-height:74px;background:var(--hot);color:#0a0a0a;font:400 40px/1 "League Gothic",Impact,sans-serif;text-transform:uppercase;margin-bottom:14px}
 .ctl{display:grid;grid-template-columns:1fr 80px 1fr;align-items:center;gap:8px}
 .ctl button{min-height:52px;font-weight:700;font-size:15px}
 .ctl #pp{width:80px;height:80px;border-radius:50%;background:var(--t);display:grid;place-items:center}
 .ctl svg{width:30px;height:30px;fill:var(--c)}
-#txt{flex:1;overflow-y:auto;margin-top:14px;-webkit-mask:linear-gradient(#0000,#000 24px,#000 calc(100% - 40px),#0000);mask:linear-gradient(#0000,#000 24px,#000 calc(100% - 40px),#0000)}
-#txt p{font:400 20px/1.6 Newsreader,Georgia,serif;margin:0 0 18px;opacity:.78}
-#txt p.on{opacity:1}#txt mark{background:var(--hot);color:#0a0a0a}
+#txt{flex:1;overflow-y:auto;margin-top:14px}
+#txt p{font:400 20px/1.6 Newsreader,Georgia,serif;margin:0 0 18px;white-space:pre-line}#txt mark{background:var(--hot);color:#0a0a0a}
 
 /* finish: the first screen is made to be screenshotted */
-#fin{padding-bottom:50px}
+#fin{padding-bottom:50px}#share{margin:0 0 12px}
 #card{position:relative;min-height:min(100svh,960px);display:flex;flex-direction:column;max-width:560px;margin:0 auto}
 #card::before{content:"";position:absolute;inset:0;background:linear-gradient(#0a0a0a99,#0a0a0a00 24%,#0a0a0a26 40%,#0a0a0ae8 74%,#0a0a0a)}
 #card>*{position:relative}
@@ -128,18 +133,23 @@ h1,h2,h3,p{margin:0}
 #fin .pick{margin:10px 0}#fin .pick button{flex:1}#fin label{font-weight:700}
 #fb{display:block;width:100%;min-height:96px;border:1px solid #4b4b4b;border-radius:0;padding:13px;background:#141414;color:var(--ink);font:500 16px/1.45 "Hanken Grotesk",Arial,sans-serif}
 #fbk h2{margin-bottom:14px}#fbk label{display:block;margin-top:16px;font-weight:700}#fbk .pick{margin:10px 0}#fbk .pick button{flex:1}#fbk .alt{background:var(--ink);color:#0a0a0a;min-height:60px;font-size:18px}#fbk .alt:disabled{opacity:.6}#fout{min-height:24px;margin:12px 0 20px;color:var(--ink)}
-#fbk textarea,#fbk input{display:block;width:100%;margin-top:8px;padding:12px;background:var(--soft);color:var(--ink);border:1px solid #4b4b4b;border-radius:0;font:inherit;font-size:16px}#fbk textarea{min-height:120px}
+#fbk textarea,#fbk input{display:block;width:100%;margin-top:8px;padding:12px;background:var(--soft);color:var(--ink);border:1px solid #4b4b4b;border-radius:0;font:inherit;font-size:16px}#fbk textarea{min-height:120px}#fbk #cp{margin-top:22px}
 dialog{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:12px 0 40px;border:0;background:var(--paper);color:var(--ink);overflow:auto}
-dialog.ask{width:min(360px,calc(100% - 36px));height:fit-content;margin:auto;padding:24px 20px 20px;border:1px solid #4b4b4b}.ask::backdrop{background:#000b}.ask .big{font-size:52px}.ask p{margin-top:12px;color:var(--quiet)}.ask .go{position:static}
+dialog.ask{width:min(360px,calc(100% - 36px));height:fit-content;margin:auto;padding:24px 20px 20px;border:1px solid #4b4b4b}.ask::backdrop{background:#000b}.ask .big{font-size:52px}.ask p{margin-top:12px;color:var(--quiet)}
 .alt{width:100%;min-height:54px;margin-top:10px;border:1px solid var(--ink);font-weight:700}
-#fin .go{position:static}
-@media(max-height:700px){.num{font-size:clamp(130px,40vw,200px)}.say p{font-size:20px}.dial #lab{font-size:34px}}
+#ses.read #bg{opacity:.16}#ses.read:not(.rest) #bg{filter:brightness(.5)}
+/* phone held sideways */
+@media(max-height:480px) and (orientation:landscape){#ses{display:grid;grid-template:auto auto minmax(0,1fr) auto/minmax(0,auto) minmax(0,1fr);padding-block:calc(env(safe-area-inset-top) + 4px) calc(env(safe-area-inset-bottom) + 8px)}
+#ses .col{max-width:none;margin:0}#ses>.col{grid-column:1/-1}#ses>.dial{grid-area:3/1;padding-top:6px}#ses>.say{grid-area:3/2;align-items:center;padding-bottom:6px}#ses>#txt{grid-row:3;margin-top:6px}
+#ses .num{font-size:min(42svh,24vw);margin:6px 0}#ses .dial #lab{font-size:28px}#ses .dial .next{max-width:36vw}#ses .say p{font-size:19px}#ses .ctl{grid-template-columns:1fr 60px 1fr}#ses .ctl #pp{width:60px;height:60px}#ses .ctl button{min-height:44px}
+#ses>.foot{display:flex;gap:16px;align-items:center}#ses .foot .ctl{flex:1}#ses .foot .set{flex:0 0 40%;min-height:56px;font-size:30px;margin:0}}
+@media(max-height:700px) and (orientation:portrait){.num{font-size:clamp(130px,40vw,200px)}.say p{font-size:20px}.dial #lab{font-size:34px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<section id="intro" hidden aria-label="Who is Spurgeon"><div class="plate"></div><div class="col"><span class="brand">Iron Pulpit</span>
+<section id="intro" hidden aria-label="Who is Spurgeon"><div class="plate"></div><div class="col"><div class="bar"><span class="brand">Iron Pulpit</span><button id="introx">Close</button></div>
   <h1 class="big">They burned his sermons.</h1>
   <p class="why">In 1860, Charles Spurgeon’s sermons went into the fire across the American South. He had said he detested slavery from his inmost soul. One newspaper wanted a rope around his throat. He kept preaching.</p>
   <button class="go" id="hear">Hear what he said</button>
@@ -150,12 +160,12 @@ dialog.ask{width:min(360px,calc(100% - 36px));height:fit-content;margin:auto;pad
   </section>
   <section class="setup col">
     <div class="modes" id="modes" role="group" aria-label="Workout"></div>
-    <p class="how" id="how"></p>
     <div class="sets" id="sets"></div>
+    <p class="how" id="how"></p>
     <div class="map"><p><span id="mt"></span><span id="ms"></span></p><div class="strip" id="strip"></div>
       <div class="keyl"><span class="pray">Prayer and focus</span><span class="work" id="kw">Work</span><span class="rest" id="kr">Rest</span><span class="vv">Spurgeon reading</span></div></div>
-    <button class="go" id="go">Start</button>
     <p class="voice" id="voice"></p>
+    <div class="dock"><button class="go" id="go">Start</button></div>
   </section>
   <section class="more"><div class="col"><h2 class="big">Ten sermons.<br>No soft ones.</h2><ul id="list"></ul>
     <button class="alt" id="fopen">Leave feedback</button>
@@ -167,12 +177,12 @@ dialog.ask{width:min(360px,calc(100% - 36px));height:fit-content;margin:auto;pad
   <div class="col dial" id="dial"><p id="lab"></p><div class="num" id="num" role="timer"></div><p class="next" id="next"></p></div>
   <div class="col say" id="say"><p id="line"></p></div>
   <div class="col" id="txt" hidden></div>
-  <div class="col"><button class="set" id="set" hidden></button>
+  <div class="col foot"><button class="set" id="set" hidden></button>
   <div class="ctl"><button id="rew">Say it again</button><button id="pp" aria-label="Pause"></button><button id="sk">Skip ahead</button></div></div>
 </main>
 <main id="fin" hidden><div id="card" class="plate"><div class="bar"><span class="brand">Iron Pulpit</span><span id="fday"></span></div>
   <p class="big" id="fv"></p><p class="by" id="fby"></p><div class="tot" id="tot"></div></div><div class="col">
-  <p class="hint">Screenshot that and send it to a man who needs it.</p>
+  <button class="go" id="share">Share this sermon</button><p class="hint" id="shout" role="status">Send it to a man who needs it.</p>
   <div id="fslot"><div id="fbk">
     <h2 class="big">How was it?</h2>
     <div class="pick" id="rate" role="group" aria-label="Rate it"></div>
@@ -183,7 +193,7 @@ dialog.ask{width:min(360px,calc(100% - 36px));height:fit-content;margin:auto;pad
     <button class="alt" id="cp">Send feedback</button>
     <p class="hint" id="fout" role="status"></p>
   </div></div>
-  <button class="go" id="hm">Back to sermons</button>
+  <button class="alt" id="hm">Back to sermons</button>
 </div></main>
 <dialog id="fdlg" aria-label="Leave feedback"><div class="col"><button class="lnk" id="fx">Close</button><div id="dslot"></div></div></dialog>
 <dialog id="edlg" class="ask" aria-labelledby="eh"><h2 class="big" id="eh">End it here?</h2><p>Your workout is paused. If you end it, you lose your place.</p><button class="go" id="ekeep">Keep going</button><button class="alt" id="eend">End workout</button></dialog>
@@ -197,6 +207,8 @@ const $=i=>document.getElementById(i),aV=$("aV"),aC=$("aC"),aB=$("aB");
 try{for(const k of Object.keys(localStorage))if(k.startsWith("girdup.")){const n="ironpulpit."+k.slice(7);if(localStorage.getItem(n)===null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}catch(e){}
 const store={get(k,d){try{const v=localStorage.getItem("ironpulpit."+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("ironpulpit."+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* Curly quotes and proper line breaks for hymns, on screen only; the recordings are keyed to the plain text. */
+const nice=t=>t.replace(/^\/ /,"").replace(/ \/ /g,"\n").replace(/(^|[\s(—“‘])"/g,"$1“").replace(/"/g,"”").replace(/(^|[\s(—“])'(?!(?:tis|twas|twere|twill|gainst)\b)/gi,"$1‘").replace(/'/g,"’");
 const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
 const MOVES=[["squats","Squats"],["pushups","Push-ups"],["lunges","Lunges"],["plank","Plank"],["mountain","Mountain climbers"],["situps","Sit-ups"]];
@@ -235,6 +247,8 @@ const bl=b=>b.dur||b.est,total=B=>B.reduce((s,b)=>s+bl(b),0);
 const voiced=B=>B.reduce((s,b)=>s+(b.src==="read"?b.dur:0),0);
 
 /* ---------- home ---------- */
+/* Pictures whose subject sits low: shown whole above the headline. [home position, workout position] */
+const ART={1:["50% 60%",""],6:["50% 62%","50% 48%"],7:["50% 100%",""],8:["50% 100%",""]};
 const im=(n,t)=>`img/${t?"t":""}${String(n).padStart(2,"0")}.jpg?2`;
 const SETS={walk:[["walk","Time",10,40,5,v=>v+" min"]],listen:[["listen","Time",10,40,5,v=>v+" min"]],
  rounds:[["work","Work",20,600,0,mmss],["rest","Rest",0,180,0,v=>v?mmss(v):"None"],["rounds","Rounds",1,30,1,v=>v]],
@@ -253,8 +267,8 @@ function setup(){store.set("cfg2",cfg);const m=cfg.mode;
   $("strip").innerHTML=strip(B);
   const rec=v.every(p=>p.f);$("voice").textContent=rec?(edition(voiced(B))===D.short?"This one is too short for the sermon itself, so you get a short retelling. Add time to hear it in his own words.":"Recorded narration. Headphones in."):"This one uses your phone's own voice for now. Keep the screen on.";}
 let early=0;const first=()=>{const t=voiced(plan()),p=fit(edition(t),t)[0];return p&&p.f};
-async function pickDay(n,top){day=n;const x=DAYS[n-1];$("art").style.backgroundImage=`url(${im(n)})`;$("art").setAttribute("aria-label",x.art);$("hday").textContent="Sermon "+n+" of "+DAYS.length;$("htitle").textContent=x.hook;$("htitle").style.fontSize=x.hook.length>25?"clamp(60px,18.5vw,100px)":"";$("hcut").textContent="“"+x.cut+"”";$("hwhere").textContent=x.title+". "+x.where+".";
-  $("list").innerHTML=DAYS.map(d=>`<li><button data-day="${d.n}" aria-current="${d.n===n}"><img src="${im(d.n,1)}" alt="" loading="lazy"><span><b>${esc(d.hook)}</b><small>${esc(d.title)}, ${esc(d.ref)}</small></span><span class="s">${done["spurgeon:"+d.n]?"Done":d.rec?"Narrated":""}</span></button></li>`).join("");
+async function pickDay(n,top){day=n;const x=DAYS[n-1];$("art").style.backgroundImage=`url(${im(n)})`;$("art").style.backgroundPosition=(ART[n]||[""])[0];$("art").parentNode.classList.toggle("high",n>5&&!!ART[n]);$("art").setAttribute("aria-label",x.art);$("hday").textContent="Sermon "+n+" of "+DAYS.length;$("htitle").textContent=nice(x.hook);$("htitle").style.fontSize=x.hook.length>25?"clamp(60px,18.5vw,100px)":"";$("hcut").textContent="“"+nice(x.cut)+"”";$("hwhere").textContent=x.title+". "+x.where+".";
+  $("list").innerHTML=DAYS.map(d=>`<li><button data-day="${d.n}" aria-current="${d.n===n}"><img src="${im(d.n,1)}" alt="" loading="lazy"><span><b>${esc(nice(d.hook))}</b><small>${esc(d.title)}, ${esc(d.ref)}</small></span><span class="s">${done["spurgeon:"+d.n]?"Done":""}</span></button></li>`).join("");
   if(top)scrollTo({top:0,behavior:"smooth"});D=null;setup();$("go").disabled=true;
   try{const d=await load(n);if(day!==n)return;D=d;if(d.open[0].f)blob(d.open[0].f).catch(()=>{});$("go").disabled=false;setup();clearTimeout(early);early=setTimeout(()=>{if(D!==d||S||(navigator.connection||{}).saveData)return;const f=first();if(f)blob(f).catch(()=>{})},2500)}catch(e){$("voice").textContent="Couldn't load this sermon. Check your signal and tap it again below."}}
 function show(id){for(const s of ["home","ses","fin"])$(s).hidden=s!==id;if(id!=="ses")scrollTo(0,0)}
@@ -274,7 +288,7 @@ function start(){const B=plan();const rt=voiced(B),pool=edition(rt).slice();
   S={B,i:-1,at:0,t:0,run:true,last:Date.now(),voice:null,cues:[],cue:false,pool,short:edition(rt)===D.short,q:[],qi:0,ui:0,src:null,heard:0,wait:false,f1:(fit(pool,rt)[0]||{}).f,quiet:false,rec:[...D.open,...D.focus,...D.close,...fit(pool,rt)].every(p=>p.f)};
   ["bell","bells","tick"].forEach(n=>blob("audio/"+n+".mp3").catch(()=>{}));
   if(S.rec)(async()=>{const me=S;for(const u of new Set([...D.open,...fit(pool,rt)].map(p=>p.f))){if(S!==me)return;try{await blob(u)}catch(e){}}})();
-  $("bg").style.backgroundImage=`url(${im(day)})`;$("stitle").textContent=DAYS[day-1].title;$("live").innerHTML=strip(B,true);$("pp").innerHTML=PAUSE;
+  $("bg").style.backgroundImage=`url(${im(day)})`;$("bg").style.backgroundPosition=(ART[day]||[])[1]||"";$("stitle").textContent=DAYS[day-1].title;$("live").innerHTML=strip(B,true);$("pp").innerHTML=PAUSE;
   aB.src="audio/bed.mp3";aB.play().catch(()=>{});aV.src="audio/bed.mp3";aV.play().then(()=>{if(S&&!S.voice)aV.pause()}).catch(()=>{});
   hit("start/"+cfg.mode,"start/"+sn(),S.rec?"voice/recorded":"voice/phone");show("ses");reading(false);media();lockOn();clearInterval(timer);timer=setInterval(tick,100);enter(0)}
 async function lockOn(){try{wake=await navigator.wakeLock.request("screen")}catch(e){}}
@@ -286,7 +300,7 @@ function remain(){const b=cur();return b.dur?b.dur-S.at:Infinity}
 function timeAhead(){let t=0;for(let i=S.i;i<S.B.length;i++){const b=S.B[i];if(b.src==="read")t+=i===S.i?Math.max(0,b.dur-S.at):b.dur}return cfg.mode==="rounds"||cfg.mode==="lift"?t*.93:t}
 function refit(){S.q=fit(S.pool,timeAhead());S.qi=0;S.ui=0}
 function enter(i){if(i>=S.B.length){finish();return}
-  const prev=S.B[S.i];S.i=i;S.at=0;S.turned=false;S.quiet=false;const b=cur();$("ses").className=b.k;note("block",b.label+(b.move?" "+b.move[1]:""));
+  const prev=S.B[S.i];S.i=i;S.at=0;S.turned=false;S.quiet=false;const b=cur();$("ses").className=b.k+($("txt").hidden?"":" read");note("block",b.label+(b.move?" "+b.move[1]:""));
   if(b.src==="open"){S.q=D.open;S.qi=S.ui=0;S.src="open"}
   else if(b.src==="close"){cancelVoice();S.q=[...D.focus,...D.close];S.qi=S.ui=0;S.src="close";if(cfg.mode!=="listen")cues("bells","cue-cool")}
   else if(b.src==="read"&&S.src!=="read"){S.src="read";refit()}
@@ -356,15 +370,15 @@ function toggle(){if(!S)return;S.run=!S.run;S.last=Date.now();S.out=0;if(S.run&&
 function halt(){clearInterval(timer);S=null;for(const a of [aV,aC,aB])a.pause();try{speechSynthesis.cancel()}catch(e){}try{wake&&wake.release()}catch(e){}wake=null}
 
 /* ---------- session screen ---------- */
-function line(p,u){$("line").textContent=p.u[u];if(!$("txt").hidden)hilite()}
+function line(p,u){$("line").textContent=nice(p.u[u]);if(!$("txt").hidden)hilite()}
 function paint(){const b=cur(),rem=b.dur?b.dur-S.at:b.tap?S.at:Math.max(0,b.est-S.at);
   $("sk").textContent=S.src==="read"&&S.quiet&&!S.q[S.qi]&&(cfg.mode==="walk"||cfg.mode==="listen")?"Go to prayer":"Skip ahead";
   $("lab").textContent=b.move?b.move[1]:b.label;$("num").textContent=b.tap?mmss(Math.floor(S.at)):mmss(rem);
   const n=S.B[S.i+1];$("next").textContent=b.move?b.label+(n?". Next: "+(n.move?n.move[1]:n.k==="pray"?"prayer":n.label.toLowerCase()):""):!n?"":n.move?"Next: "+n.move[1]:n.k==="pray"?"Then a short focus and prayer":b.k==="pray"&&S.i===0?"Get moving. Next: "+n.label.toLowerCase():"Next: "+n.label.toLowerCase();
-  if(!S.voice&&(!b.src||S.quiet)&&S.src!=="close"&&$("line").textContent!==D.verse)$("line").textContent=D.verse;
+  if(!S.voice&&(!b.src||S.quiet)&&S.src!=="close"&&$("line").textContent!==nice(D.verse))$("line").textContent=nice(D.verse);
   [...$("live").children].forEach((e,i)=>{e.firstChild.style.width=(i<S.i?100:i>S.i?0:Math.min(100,100*S.at/bl(b)))+"%"})}
-function reading(on){$("txt").hidden=!on;$("dial").hidden=$("say").hidden=on;$("rd").textContent=on?"Timer":"Read";$("rd").setAttribute("aria-pressed",on);if(on)hilite()}
-function hilite(){const v=S.voice,q=S.q;const key=S.src+S.pool.length+q.length;if($("txt").dataset.key!==key){$("txt").dataset.key=key;$("txt").innerHTML=q.map((p,i)=>`<p data-i="${i}">${p.u.map((u,j)=>`<span data-j="${j}">${esc(u)}</span>`).join(" ")}</p>`).join("")}
+function reading(on){$("txt").hidden=!on;$("ses").classList.toggle("read",on);$("dial").hidden=$("say").hidden=on;$("rd").textContent=on?"Timer":"Read";$("rd").setAttribute("aria-pressed",on);if(on)hilite()}
+function hilite(){const v=S.voice,q=S.q;const key=S.src+S.pool.length+q.length;if($("txt").dataset.key!==key){$("txt").dataset.key=key;$("txt").innerHTML=q.map((p,i)=>`<p data-i="${i}">${p.u.map((u,j)=>`<span data-j="${j}">${esc(nice(u))}</span>`).join(" ")}</p>`).join("")}
   $("txt").querySelectorAll(".on").forEach(e=>e.classList.remove("on"));$("txt").querySelectorAll("mark").forEach(e=>e.replaceWith(...e.childNodes));
   if(!v)return;const p=$("txt").querySelector(`[data-i="${q.indexOf(v.p)}"]`);if(!p)return;p.classList.add("on");const s=p.querySelector(`[data-j="${v.u}"]`);const m=document.createElement("mark");m.append(...s.childNodes);s.append(m);s.scrollIntoView({block:"center",behavior:"smooth"})}
 
@@ -373,7 +387,7 @@ let sum2="",rate="";
 function finish(){const m=cfg.mode,t=S.t,h=S.heard,S0=S.short;hit("finish/"+m,"finish/"+sn());halt();done["spurgeon:"+day]=Date.now();store.set("done",done);const x=DAYS[day-1];
   const third=m==="rounds"?[cfg.rounds,"rounds"]:m==="lift"?[cfg.sets,"sets"]:[Object.keys(done).filter(k=>k.startsWith("spurgeon:")).length+" of "+DAYS.length,"sermons done"];
   $("tot").innerHTML=[[mmss(t),"total time"],[mmss(h),S0?"of sermon, retold":"of Spurgeon"],third].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join("");
-  $("fv").textContent="“"+x.cut+"”";$("fv").style.fontSize=x.cut.length>75?"clamp(38px,10.6vw,60px)":"";$("fby").textContent="Charles Spurgeon";$("fday").textContent="Sermon "+day+" of "+DAYS.length;$("card").style.backgroundImage=`url(${im(day)})`;rate="";$("rate").innerHTML=btns("rate",RATES,"");$("fb").value=store.get("draft","");$("fout").textContent="";$("fslot").append($("fbk"));
+  $("fv").textContent="“"+nice(x.cut)+"”";$("fv").style.fontSize=x.cut.length>75?"clamp(38px,10.6vw,60px)":"";$("fby").textContent="Charles Spurgeon";$("fday").textContent="Sermon "+day+" of "+DAYS.length;$("card").style.backgroundImage=`url(${im(day)})`;$("shout").textContent="Send it to a man who needs it.";rate="";$("rate").innerHTML=btns("rate",RATES,"");$("fb").value=store.get("draft","");$("fout").textContent="";$("fslot").append($("fbk"));
   sum2=`Iron Pulpit, sermon ${day}: ${x.title}\n${{walk:"Walk",rounds:"Rounds",lift:"Lift",listen:"Listen"}[m]}, ${mmss(t)}`;show("fin")}
 $("fb").value=store.get("draft","");$("who").value=store.get("who","");$("rate").innerHTML=btns("rate",RATES,"");
 $("fb").oninput=()=>store.set("draft",$("fb").value);
@@ -387,6 +401,9 @@ $("cp").onclick=async()=>{const text=$("fb").value.trim(),who=$("who").value.tri
 async function copy(t){try{await navigator.clipboard.writeText(t);$("fout").textContent="Copied. Paste it into a text to whoever sent you this."}catch(e){$("fb").value=t;$("fb").select();$("fout").textContent="Selected above. Copy it into a text to whoever sent you this."}}
 $("fopen").onclick=()=>{sum2="";$("fout").textContent="";$("dslot").append($("fbk"));$("fdlg").showModal();$("fdlg").scrollTop=0;hit("feedback/opened")};
 $("fx").onclick=()=>$("fdlg").close();
+$("share").onclick=async()=>{const x=DAYS[day-1],text="“"+nice(x.cut)+"” Charles Spurgeon",url="https://ironpulpit.com/";
+  if(navigator.share){try{await navigator.share({title:"Iron Pulpit",text,url});hit("shared/"+sn())}catch(e){}return}
+  try{await navigator.clipboard.writeText(text+"\n"+url);$("shout").textContent="Copied. Paste it into a text.";hit("shared/"+sn())}catch(e){$("shout").textContent="Send him this link: ironpulpit.com"}};
 $("hm").onclick=()=>{show("home");pickDay(Math.min(DAYS.length,(DAYS.find(d=>!done["spurgeon:"+d.n])||{n:1}).n))};
 $("go").onclick=()=>D&&start();$("x").onclick=()=>{if(!S)return;S.back=S.run;if(S.run)toggle();$("edlg").showModal()};
 const keep=()=>{$("edlg").close();if(S&&S.back&&!S.run)toggle()};$("ekeep").onclick=keep;$("edlg").oncancel=e=>{e.preventDefault();keep()};$("eend").onclick=()=>{$("edlg").close();left();halt();show("home")};$("rd").onclick=()=>reading($("txt").hidden);
@@ -396,7 +413,7 @@ document.addEventListener("click",e=>{const k=e.target.closest("[data-k]");if(k)
     const step=st||(v+(d<0?-1:0)<60?(key==="rest"?5:10):v+(d<0?-1:0)<180?15:30);cfg[key]=Math.max(lo,Math.min(hi,v+d*step));const f=s.dataset.s+s.dataset.d;setup();const b=[...document.querySelectorAll("[data-s]")].find(b=>b.dataset.s+b.dataset.d===f);b&&b.focus({preventScroll:true});return}
   const d=e.target.closest("[data-day]");if(d)pickDay(+d.dataset.day,true)});
 document.addEventListener("visibilitychange",()=>{if(S&&S.run&&document.visibilityState==="visible"){tick();lockOn()}});
-$("hear").onclick=()=>{$("intro").hidden=true;store.set("met",1);hit("intro/passed")};$("why").onclick=()=>{$("intro").hidden=false;$("intro").scrollTop=0};$("intro").hidden=true;
+$("hear").onclick=()=>{$("intro").hidden=true;hit("intro/passed");if(D){cfg.mode="listen";setup();start()}};$("introx").onclick=()=>{$("intro").hidden=true};$("why").onclick=()=>{$("intro").hidden=false;$("intro").scrollTop=0};$("intro").hidden=true;
 if(Object.keys(done).length)hit("visit/returning-after-a-finish");
 try{speechSynthesis.getVoices()}catch(e){}
 pickDay((DAYS.find(d=>!done["spurgeon:"+d.n])||{n:1}).n);
