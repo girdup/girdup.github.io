@@ -145,6 +145,11 @@ dialog.ask{width:min(360px,calc(100% - 36px));height:fit-content;margin:auto;pad
 #ses>.foot{display:flex;gap:16px;align-items:center}#ses .foot .ctl{flex:1}#ses .foot .set{flex:0 0 40%;min-height:56px;font-size:30px;margin:0}}
 @media(max-height:700px) and (orientation:portrait){.num{font-size:clamp(130px,40vw,200px)}.say p{font-size:20px}.dial #lab{font-size:34px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* lifting on a short screen: a smaller timer leaves room for the spoken line above the Set done button */
+@media(max-height:820px) and (min-height:481px){#ses.hasset .num{font-size:clamp(96px,20svh,150px);margin:8px 0}#ses.hasset .dial{padding-top:8px}#ses.hasset .say{padding-bottom:12px}#ses.hasset .say p{font-size:clamp(18px,3.4svh,26px)}}
+@media(max-height:620px) and (min-height:481px){#ses.hasset .set{min-height:58px;margin-bottom:8px}#ses.hasset .ctl #pp{width:66px;height:66px}
+.poster{height:352px}.poster.high{height:380px}.poster.high .plate{height:66%}.over h1{font-size:clamp(56px,17.5vw,72px)!important}.over .cut{font-size:18px;margin-top:10px}.over .where{margin-top:6px}.setup{padding-top:4px}}
+.over .cut{text-wrap:balance}
 </style>
 </head>
 <body>
@@ -248,7 +253,7 @@ const voiced=B=>B.reduce((s,b)=>s+(b.src==="read"?b.dur:0),0);
 
 /* ---------- home ---------- */
 /* Pictures whose subject sits low: shown whole above the headline. [home position, workout position] */
-const ART={1:["50% 60%",""],6:["50% 62%","50% 48%"],7:["50% 100%",""],8:["50% 100%",""]};
+const ART={1:["50% 60%",""],6:["50% 62%","50% 48%"],7:["50% 100%",""],8:["50% 100%",""],9:["50% 80%",""]};
 const im=(n,t)=>`img/${t?"t":""}${String(n).padStart(2,"0")}.jpg?2`;
 const SETS={walk:[["walk","Time",10,40,5,v=>v+" min"]],listen:[["listen","Time",10,40,5,v=>v+" min"]],
  rounds:[["work","Work",20,600,0,mmss],["rest","Rest",0,180,0,v=>v?mmss(v):"None"],["rounds","Rounds",1,30,1,v=>v]],
@@ -308,7 +313,7 @@ function enter(i){if(i>=S.B.length){finish();return}
     if(cfg.mode==="rounds"){if(b.first)c.push(b.r===cfg.rounds&&b.r>1?"cue-last":b.r<=10?"cue-round"+b.r:"");if(b.move)c.push("cue-"+b.move[0])}
     if(cfg.mode==="lift"&&b.r>1)c.push("cue-ready");cues(...c)}
   if(b.k==="rest")cues("bells",b.src?"":"cue-rest");
-  $("set").hidden=cfg.mode!=="lift"||b.k==="pray";$("set").textContent=b.tap?"Set done":"Start next set";
+  $("set").hidden=cfg.mode!=="lift"||b.k==="pray";$("ses").classList.toggle("hasset",!$("set").hidden);$("set").textContent=b.tap?"Set done":"Start next set";
   paint();pump()}
 function cues(...n){S.cues.push(...n.filter(Boolean));cuePump()}
 function cuePump(){if(!S||S.cue||!S.run||!S.cues.length)return;if(S.voice&&S.cues[0].startsWith("cue-"))return;
@@ -370,14 +375,20 @@ function toggle(){if(!S)return;S.run=!S.run;S.last=Date.now();S.out=0;if(S.run&&
 function halt(){clearInterval(timer);S=null;for(const a of [aV,aC,aB])a.pause();try{speechSynthesis.cancel()}catch(e){}try{wake&&wake.release()}catch(e){}wake=null}
 
 /* ---------- session screen ---------- */
-function line(p,u){$("line").textContent=nice(p.u[u]);if(!$("txt").hidden)hilite()}
+/* A long phrase on a small screen: smaller type first, then shown a part at a time in step with the voice. */
+let parts=null;
+function lay(t){const e=$("line"),over=()=>e.scrollHeight>e.clientHeight+2;parts=null;e.style.fontSize="";e.textContent=t;if($("say").hidden||!e.clientHeight)return;
+  const f=parseFloat(getComputedStyle(e).fontSize);for(let z=f-2;over()&&z>=16;z-=2)e.style.fontSize=z+"px";if(!over())return;
+  e.style.fontSize=Math.min(f,20)+"px";const w=t.split(" ");for(let n=2;n<9;n++){const k=Math.ceil(w.length/n),c=[];for(let i=0;i<w.length;i+=k)c.push(w.slice(i,i+k).join(" "));if(c.every(x=>{e.textContent=x;return !over()})||n===8){parts=c;e.textContent=c[0];return}}}
+function turn(){const v=S&&S.voice;if(!parts||!v)return;const s=v.p.s&&v.p.s[v.u],x=s?(aV.currentTime-s[0])/(s[1]-s[0]):(Date.now()-v.t0)/1000/v.d,c=parts[Math.max(0,Math.min(parts.length-1,Math.floor(x*parts.length)))];if($("line").textContent!==c)$("line").textContent=c}
+function line(p,u){lay(nice(p.u[u]));if(!$("txt").hidden)hilite()}
 function paint(){const b=cur(),rem=b.dur?b.dur-S.at:b.tap?S.at:Math.max(0,b.est-S.at);
   $("sk").textContent=S.src==="read"&&S.quiet&&!S.q[S.qi]&&(cfg.mode==="walk"||cfg.mode==="listen")?"Go to prayer":"Skip ahead";
   $("lab").textContent=b.move?b.move[1]:b.label;$("num").textContent=b.tap?mmss(Math.floor(S.at)):mmss(rem);
   const n=S.B[S.i+1];$("next").textContent=b.move?b.label+(n?". Next: "+(n.move?n.move[1]:n.k==="pray"?"prayer":n.label.toLowerCase()):""):!n?"":n.move?"Next: "+n.move[1]:n.k==="pray"?"Then a short focus and prayer":b.k==="pray"&&S.i===0?"Get moving. Next: "+n.label.toLowerCase():"Next: "+n.label.toLowerCase();
-  if(!S.voice&&(!b.src||S.quiet)&&S.src!=="close"&&$("line").textContent!==nice(D.verse))$("line").textContent=nice(D.verse);
+  turn();if(!S.voice&&(!b.src||S.quiet)&&S.src!=="close"&&S.vs!==$("line").textContent){lay(nice(D.verse));S.vs=$("line").textContent}
   [...$("live").children].forEach((e,i)=>{e.firstChild.style.width=(i<S.i?100:i>S.i?0:Math.min(100,100*S.at/bl(b)))+"%"})}
-function reading(on){$("txt").hidden=!on;$("ses").classList.toggle("read",on);$("dial").hidden=$("say").hidden=on;$("rd").textContent=on?"Timer":"Read";$("rd").setAttribute("aria-pressed",on);if(on)hilite()}
+function reading(on){$("txt").hidden=!on;$("ses").classList.toggle("read",on);$("dial").hidden=$("say").hidden=on;$("rd").textContent=on?"Timer":"Read";$("rd").setAttribute("aria-pressed",on);if(on)hilite();else if(S&&S.voice)lay(nice(S.voice.p.u[S.voice.u]))}
 function hilite(){const v=S.voice,q=S.q;const key=S.src+S.pool.length+q.length;if($("txt").dataset.key!==key){$("txt").dataset.key=key;$("txt").innerHTML=q.map((p,i)=>`<p data-i="${i}">${p.u.map((u,j)=>`<span data-j="${j}">${esc(nice(u))}</span>`).join(" ")}</p>`).join("")}
   $("txt").querySelectorAll(".on").forEach(e=>e.classList.remove("on"));$("txt").querySelectorAll("mark").forEach(e=>e.replaceWith(...e.childNodes));
   if(!v)return;const p=$("txt").querySelector(`[data-i="${q.indexOf(v.p)}"]`);if(!p)return;p.classList.add("on");const s=p.querySelector(`[data-j="${v.u}"]`);const m=document.createElement("mark");m.append(...s.childNodes);s.append(m);s.scrollIntoView({block:"center",behavior:"smooth"})}
