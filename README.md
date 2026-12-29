@@ -1,4 +1,4 @@
-# Gird Up
+# Iron Pulpit
 
 A workout timer that preaches: Charles Spurgeon's sermons, read aloud in time with your workout.
 

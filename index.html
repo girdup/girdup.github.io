@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gird Up</title>
+<title>Iron Pulpit</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="A workout timer that preaches. Charles Spurgeon's sermons, read aloud in time with your workout.">
-<meta property="og:title" content="Gird Up"><meta property="og:description" content="Train the body. Hear the word. Spurgeon's sermons, timed to your workout.">
+<meta property="og:title" content="Iron Pulpit"><meta property="og:description" content="Train the body. Hear the word. Spurgeon's sermons, timed to your workout.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://girdup.github.io/"><meta property="og:image" content="https://girdup.github.io/share.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a0a0a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Gird Up">
+<meta name="theme-color" content="#0a0a0a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Iron Pulpit">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Grenze+Gotisch:wght@700&family=Hanken+Grotesk:wght@500..700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
@@ -134,17 +134,31 @@ dialog{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:12
 #fin .go{position:static}
 @media(max-height:700px){.num{font-size:clamp(130px,40vw,200px)}.say p{font-size:20px}.dial #lab{font-size:34px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* cover */
+#cover{position:fixed;inset:0;z-index:10;background:#0a0a0a;overflow-y:auto}
+#cover .plate{position:absolute;inset:0;min-height:100%;background-image:linear-gradient(#0a0a0a00 30%,#0a0a0ad0 62%,#0a0a0a 82%),url(img/05.jpg);background-position:50% 0}
+#cover .col{position:relative;min-height:100%;display:flex;flex-direction:column;padding-block:calc(env(safe-area-inset-top) + 18px) calc(env(safe-area-inset-bottom) + 18px)}
+#cover h1{margin-top:auto;padding-top:34svh;font-size:clamp(84px,27vw,150px)}
+#cover .cut{margin-top:14px;font:500 22px/1.3 Newsreader,Georgia,serif}
+#cover .cut span{color:var(--quiet);font-size:17px;white-space:nowrap}
+#cover .go{position:static}
+#cover .lnk{margin-inline:auto}
 </style>
 </head>
 <body>
-<section id="intro" hidden aria-label="Who is Spurgeon"><div class="plate"></div><div class="col"><span class="brand">Gird Up</span>
+<section id="cover" aria-label="Iron Pulpit"><div class="plate"></div><div class="col">
+  <h1 class="big">Iron Pulpit</h1>
+  <p class="cut">“I have made thee this day … an iron pillar.” <span>Jeremiah 1:18</span></p>
+  <button class="go" id="enter">Step up</button>
+  <button class="lnk" id="cwhy">They burned his sermons. See why.</button></div></section>
+<section id="intro" hidden aria-label="Who is Spurgeon"><div class="plate"></div><div class="col"><span class="brand">Iron Pulpit</span>
   <h1 class="big">They burned his sermons.</h1>
   <p class="why">In 1860, Charles Spurgeon’s sermons went into the fire across the American South. He had said he detested slavery from his inmost soul. One newspaper wanted a rope around his throat. He kept preaching.</p>
   <button class="go" id="hear">Hear what he said</button>
   <small>Source: The Spurgeon Center. Engraving: Gustave Doré, Paul at Ephesus.</small></div></section>
 <main id="home">
   <section class="poster"><div class="plate" id="art" role="img"></div>
-    <div class="over"><div class="col"><div class="bar"><span class="brand">Gird Up</span><span id="hday"></span></div><h1 class="big" id="htitle"></h1><p class="cut" id="hcut"></p><p class="where" id="hwhere"></p></div></div>
+    <div class="over"><div class="col"><div class="bar"><span class="brand">Iron Pulpit</span><span id="hday"></span></div><h1 class="big" id="htitle"></h1><p class="cut" id="hcut"></p><p class="where" id="hwhere"></p></div></div>
   </section>
   <section class="setup col">
     <div class="modes" id="modes" role="group" aria-label="Workout"></div>
@@ -152,7 +166,7 @@ dialog{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:12
     <div class="sets" id="sets"></div>
     <div class="map"><p><span id="mt"></span><span id="ms"></span></p><div class="strip" id="strip"></div>
       <div class="keyl"><span class="pray">Prayer and focus</span><span class="work" id="kw">Work</span><span class="rest" id="kr">Rest</span><span class="vv">Spurgeon reading</span></div></div>
-    <button class="go" id="go">Start</button>
+    <button class="go" id="go">Preach</button>
     <p class="voice" id="voice"></p>
   </section>
   <section class="more"><div class="col"><h2 class="big">Ten sermons.<br>No soft ones.</h2><ul id="list"></ul>
@@ -168,7 +182,7 @@ dialog{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:12
   <div class="col"><button class="set" id="set" hidden></button>
   <div class="ctl"><button id="rew">Say it again</button><button id="pp" aria-label="Pause"></button><button id="sk">Skip ahead</button></div></div>
 </main>
-<main id="fin" hidden><div id="card" class="plate"><div class="bar"><span class="brand">Gird Up</span><span id="fday"></span></div>
+<main id="fin" hidden><div id="card" class="plate"><div class="bar"><span class="brand">Iron Pulpit</span><span id="fday"></span></div>
   <p class="big" id="fv"></p><p class="by" id="fby"></p><div class="tot" id="tot"></div></div><div class="col">
   <p class="hint">Screenshot that and send it to a man who needs it.</p>
   <div id="fslot"><div id="fbk">
@@ -190,7 +204,9 @@ dialog{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:12
 {
 const DAYS=[{"n": 1, "title": "The heavenly race", "ref": "1 Corinthians 9:24", "where": "Preached from the grandstand at Epsom racecourse, June 1858", "rec": true, "hook": "You live for applause", "cut": "The esteem of men is not worth the looking after.", "art": "A rider crossing a dark ridge at dusk"}, {"n": 2, "title": "Conflict with Satan", "ref": "Luke 9:42", "where": "Preached at New Park Street Chapel, August 1856", "rec": true, "hook": "The devil knows your Bible", "cut": "The devil is very sound in divinity.", "art": "A winged angel over a fallen army"}, {"n": 3, "title": "The fainting warrior", "ref": "Romans 7:24-25", "where": "Preached at the Surrey Gardens Music Hall, January 1859", "rec": true, "hook": "You are at war with yourself", "cut": "Do not despise the Christian because he is in the conflict, despise yourself because you are out of it.", "art": "Men clinging to the last rock in the flood"}, {"n": 4, "title": "Turning back in battle", "ref": "Psalm 78:9", "where": "Preached at the Metropolitan Tabernacle", "rec": true, "hook": "Armed. Trained. They ran.", "cut": "Now, if the Christian soldier never fights, of what good is he at all?", "art": "Horses and soldiers falling in battle"}, {"n": 5, "title": "Daniel's courage", "ref": "Daniel 6:10", "where": "Preached at the Metropolitan Tabernacle, June 1868", "rec": true, "hook": "Pray anyway", "cut": "The devil never gives up on us—do not quit fighting him.", "art": "Daniel standing among lions"}, {"n": 6, "title": "Gethsemane", "ref": "Luke 22:44", "where": "Preached at the Metropolitan Tabernacle, February 1863", "rec": true, "hook": "He sweat blood. What's your excuse?", "cut": "None of you should say, 'I could not help it; I was tempted.'", "art": "Christ praying in Gethsemane"}, {"n": 7, "title": "The joy of the Lord", "ref": "Nehemiah 8:10", "where": "Preached at the Metropolitan Tabernacle, December 1871", "rec": true, "hook": "Joy is not soft", "cut": "The man full of joy within is quiet, he bides his time and croucheth in the fulness of his strength.", "art": "Three men standing unharmed in the furnace"}, {"n": 8, "title": "Strength for each day", "ref": "Deuteronomy 33:25", "where": "Preached at the Surrey Gardens Music Hall, August 1858", "rec": true, "hook": "You're weaker than you think", "cut": "It is our weakness that has made room for God to give us such a promise as this.", "art": "Samson pulling down the temple"}, {"n": 9, "title": "Enduring to the end", "ref": "Matthew 10:22", "where": "Preached at the Metropolitan Tabernacle, February 1864", "rec": true, "hook": "Everyone starts. Few finish.", "cut": "In such a country as this, the most of men have at least one religious spasm in their lives.", "art": "The stoning of Stephen"}, {"n": 10, "title": "The last battle", "ref": "1 Corinthians 15:56-57", "where": "Preached at Exeter Hall, May 1855", "rec": true, "hook": "You will die", "cut": "There is no passage from this world into another without death.", "art": "Death on the pale horse"}];
 const $=i=>document.getElementById(i),aV=$("aV"),aC=$("aC"),aB=$("aB");
-const store={get(k,d){try{const v=localStorage.getItem("girdup."+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("girdup."+k,JSON.stringify(v))}catch(e){}}};
+/* Progress saved under the app's first name carries over. */
+try{for(const k of Object.keys(localStorage))if(k.startsWith("girdup.")){const n="ironpulpit."+k.slice(7);if(localStorage.getItem(n)===null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}catch(e){}
+const store={get(k,d){try{const v=localStorage.getItem("ironpulpit."+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("ironpulpit."+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
@@ -260,7 +276,7 @@ const sn=()=>"sermon-"+String(day).padStart(2,"0");
 function left(){if(S){const T=S.B.reduce((t,b)=>t+(b.dur||b.est||0),0);const q=S.t/T;hit("stopped/"+(q<.1?"first-tenth":q<.5?"before-half":"after-half"))}}
 
 /* ---------- session engine: the workout clock is master, the voice fits itself to it ---------- */
-let S=null,timer=null,wake=null;const log=window.girdlog=[];
+let S=null,timer=null,wake=null;const log=window.wlog=[];
 const blobs={};const blob=u=>blobs[u]||(blobs[u]=fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>blobs[u].url=URL.createObjectURL(b)).catch(e=>{delete blobs[u];throw e}));
 const urlOf=u=>(blobs[u]&&blobs[u].url)||u;
 function note(e,x){log.push([+(S?S.t:0).toFixed(1),e,x])}
@@ -272,7 +288,7 @@ function start(){const B=plan();const rt=voiced(B),pool=edition(rt).slice();
   aB.src="audio/bed.mp3";aB.play().catch(()=>{});aV.src="audio/bed.mp3";aV.play().then(()=>{if(S&&!S.voice)aV.pause()}).catch(()=>{});
   hit("start/"+cfg.mode,"start/"+sn(),S.rec?"voice/recorded":"voice/phone");show("ses");reading(false);media();lockOn();clearInterval(timer);timer=setInterval(tick,100);enter(0)}
 async function lockOn(){try{wake=await navigator.wakeLock.request("screen")}catch(e){}}
-function media(){if(!("mediaSession" in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:DAYS[day-1].title,artist:"Charles Spurgeon",album:"Gird Up"})}catch(e){}
+function media(){if(!("mediaSession" in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:DAYS[day-1].title,artist:"Charles Spurgeon",album:"Iron Pulpit"})}catch(e){}
   const h=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}};h("play",()=>S&&!S.run&&toggle());h("pause",()=>S&&S.run&&toggle());h("nexttrack",()=>S&&advance());h("previoustrack",()=>S&&again())}
 const cur=()=>S.B[S.i];
 function remain(){const b=cur();return b.dur?b.dur-S.at:Infinity}
@@ -350,14 +366,14 @@ function finish(){const m=cfg.mode,t=S.t,h=S.heard;hit("finish/"+m,"finish/"+sn(
   const third=m==="rounds"?[cfg.rounds,"rounds"]:m==="lift"?[cfg.sets,"sets"]:[Object.keys(done).filter(k=>k.startsWith("spurgeon:")).length+" of "+DAYS.length,"sermons done"];
   $("tot").innerHTML=[[mmss(t),"total time"],[mmss(h),"of Spurgeon"],third].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join("");
   $("fv").textContent="“"+x.cut+"”";$("fv").style.fontSize=x.cut.length>75?"clamp(38px,10.6vw,60px)":"";$("fby").textContent="Charles Spurgeon";$("fday").textContent="Sermon "+day+" of "+DAYS.length;$("card").style.backgroundImage=`url(${im(day)})`;rate="";$("rate").innerHTML=btns("rate",RATES,"");$("fb").value=store.get("draft","");$("fout").textContent="";$("fslot").append($("fbk"));
-  sum2=`Gird Up, sermon ${day}: ${x.title}\n${{walk:"Walk",rounds:"Rounds",lift:"Lift",listen:"Listen"}[m]}, ${mmss(t)}`;show("fin")}
+  sum2=`Iron Pulpit, sermon ${day}: ${x.title}\n${{walk:"Walk",rounds:"Rounds",lift:"Lift",listen:"Listen"}[m]}, ${mmss(t)}`;show("fin")}
 $("fb").value=store.get("draft","");$("who").value=store.get("who","");$("rate").innerHTML=btns("rate",RATES,"");
 $("fb").oninput=()=>store.set("draft",$("fb").value);
 /* With window.FB (the form's address) one tap sends it. Without it, the phone's own share menu opens with the words filled in. */
 $("cp").onclick=async()=>{const text=$("fb").value.trim(),who=$("who").value.trim(),out=$("fout"),b=$("cp");
   if(!text&&!rate){out.textContent="Pick one of the three, or write a line first.";$("fb").focus();return}
-  store.set("who",who);const about=sum2||"Gird Up, from the home screen",clear=m=>{store.set("draft","");$("fb").value="";rate="";$("rate").innerHTML=btns("rate",RATES,"");out.textContent=m};
-  if(window.FB){b.disabled=true;out.textContent="Sending";try{const q=await fetch(window.FB,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({name:who||"No name given",rating:rate||"None picked",message:text||"(no words, just the rating)",workout:about,_subject:"Gird Up feedback"+(who?" from "+who:"")})});if(!q.ok)throw 0;hit("feedback/sent");clear("Sent. Thank you, brother.")}catch(e){out.textContent="That didn't go through. Your words are saved here. Check your signal and tap Send again."}b.disabled=false;return}
+  store.set("who",who);const about=sum2||"Iron Pulpit, from the home screen",clear=m=>{store.set("draft","");$("fb").value="";rate="";$("rate").innerHTML=btns("rate",RATES,"");out.textContent=m};
+  if(window.FB){b.disabled=true;out.textContent="Sending";try{const q=await fetch(window.FB,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({name:who||"No name given",rating:rate||"None picked",message:text||"(no words, just the rating)",workout:about,_subject:"Iron Pulpit feedback"+(who?" from "+who:"")})});if(!q.ok)throw 0;hit("feedback/sent");clear("Sent. Thank you, brother.")}catch(e){out.textContent="That didn't go through. Your words are saved here. Check your signal and tap Send again."}b.disabled=false;return}
   const t=[text,rate&&"Rating: "+rate,who&&"From: "+who,about].filter(Boolean).join("\n");
   if(navigator.share){try{await navigator.share({text:t});hit("feedback/shared");clear("Thank you, brother.")}catch(e){if(e.name!=="AbortError")copy(t)}}else copy(t)};
 async function copy(t){try{await navigator.clipboard.writeText(t);$("fout").textContent="Copied. Paste it into a text to whoever sent you this."}catch(e){$("fb").value=t;$("fb").select();$("fout").textContent="Selected above. Copy it into a text to whoever sent you this."}}
@@ -371,7 +387,7 @@ document.addEventListener("click",e=>{const k=e.target.closest("[data-k]");if(k)
     const step=st||(v+(d<0?-1:0)<60?(key==="rest"?5:10):v+(d<0?-1:0)<180?15:30);cfg[key]=Math.max(lo,Math.min(hi,v+d*step));const f=s.dataset.s+s.dataset.d;setup();const b=[...document.querySelectorAll("[data-s]")].find(b=>b.dataset.s+b.dataset.d===f);b&&b.focus({preventScroll:true});return}
   const d=e.target.closest("[data-day]");if(d)pickDay(+d.dataset.day,true)});
 document.addEventListener("visibilitychange",()=>{if(S&&S.run&&document.visibilityState==="visible"){tick();lockOn()}});
-$("hear").onclick=()=>{$("intro").hidden=true;store.set("met",1);hit("intro/passed")};$("why").onclick=()=>{$("intro").hidden=false;$("intro").scrollTop=0};$("intro").hidden=!!store.get("met",0);
+$("hear").onclick=()=>{$("intro").hidden=true;store.set("met",1);hit("intro/passed")};$("why").onclick=()=>{$("intro").hidden=false;$("intro").scrollTop=0};$("intro").hidden=true;$("enter").onclick=()=>{$("cover").hidden=true;hit("cover/stepped-up")};$("cwhy").onclick=()=>{$("cover").hidden=true;$("intro").hidden=false;hit("cover/why-burned")};
 if(Object.keys(done).length)hit("visit/returning-after-a-finish");
 try{speechSynthesis.getVoices()}catch(e){}
 pickDay((DAYS.find(d=>!done["spurgeon:"+d.n])||{n:1}).n);
