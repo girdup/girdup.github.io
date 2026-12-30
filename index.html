@@ -51,7 +51,7 @@ h1,h2,h3,p{margin:0}
 .modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
 .modes button{min-height:56px;font:400 27px/1 "League Gothic",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;color:#8f8b84;border-bottom:4px solid transparent;margin-bottom:-1px}
 .modes button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
-.how{margin-top:16px;color:var(--quiet);font-size:15px;min-height:44px}
+.how{margin-top:16px;font-size:17px;font-weight:600;line-height:1.4;min-height:48px;text-wrap:pretty}
 .sets{margin-top:8px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;border-bottom:1px solid var(--line);font-weight:600}
 .step{display:flex;align-items:center;gap:4px}
@@ -105,6 +105,12 @@ h1,h2,h3,p{margin:0}
 .strip.live{height:6px;margin-top:8px;gap:3px}
 .strip.live i{background:color-mix(in srgb,currentColor 28%,transparent);min-width:1px}
 .strip.live i u{display:block;height:100%;width:0;background:var(--hot)}
+/* what the sermon is doing right now: moving bars while it plays, a pause mark while it is quiet on purpose */
+#stat{display:flex;align-items:center;gap:9px;margin-top:10px;min-height:24px;font-weight:700;font-size:min(17px,4.6vw);line-height:1.25;font-variant-numeric:tabular-nums}
+#stat i{flex:none;width:16px;height:16px;background:linear-gradient(var(--hot) 0 0) 2px 0/4px 100% no-repeat,linear-gradient(var(--hot) 0 0) 10px 0/4px 100% no-repeat}
+#stat.on i{background:linear-gradient(var(--hot) 0 0) 0 100%/4px 50% no-repeat,linear-gradient(var(--hot) 0 0) 6px 100%/4px 100% no-repeat,linear-gradient(var(--hot) 0 0) 12px 100%/4px 65% no-repeat;animation:bars .9s ease-in-out infinite alternate}
+@keyframes bars{to{background-size:4px 100%,4px 45%,4px 90%}}
+@media(prefers-reduced-motion:reduce){#stat.on i{animation:none}}
 .dial{padding-top:clamp(12px,3svh,30px)}
 .dial #lab{font:400 44px/1 "League Gothic",Impact,sans-serif;text-transform:uppercase}
 .num{font:400 clamp(190px,64vw,340px)/.78 "League Gothic",Impact,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:14px 0 14px -.02em}
@@ -140,7 +146,7 @@ dialog.ask{width:min(360px,calc(100% - 36px));height:fit-content;margin:auto;pad
 .alt{width:100%;min-height:54px;margin-top:10px;border:1px solid var(--ink);font-weight:700}
 #ses.read #bg{opacity:.16}#ses.read:not(.rest) #bg{filter:brightness(.5)}
 /* phone held sideways */
-@media(max-height:480px) and (orientation:landscape){#ses{display:grid;grid-template:auto auto minmax(0,1fr) auto/minmax(0,auto) minmax(0,1fr);padding-block:calc(env(safe-area-inset-top) + 4px) calc(env(safe-area-inset-bottom) + 8px)}
+@media(max-height:480px) and (orientation:landscape){#stat{margin-top:5px;min-height:20px;font-size:15px}#ses{display:grid;grid-template:auto auto minmax(0,1fr) auto/minmax(0,auto) minmax(0,1fr);padding-block:calc(env(safe-area-inset-top) + 4px) calc(env(safe-area-inset-bottom) + 8px)}
 #ses .col{max-width:none;margin:0}#ses>.col{grid-column:1/-1}#ses>.dial{grid-area:3/1;padding-top:6px}#ses>.say{grid-area:3/2;align-items:center;padding-bottom:6px}#ses>#txt{grid-row:3;margin-top:6px}
 #ses .num{font-size:min(42svh,24vw);margin:6px 0}#ses .dial #lab{font-size:28px}#ses .dial .next{max-width:36vw}#ses .say p{font-size:19px}#ses .ctl{grid-template-columns:1fr 60px 1fr}#ses .ctl #pp{width:60px;height:60px}#ses .ctl button{min-height:44px}
 #ses>.foot{display:flex;gap:16px;align-items:center}#ses .foot .ctl{flex:1}#ses .foot .set{flex:0 0 40%;min-height:56px;font-size:30px;margin:0}}
@@ -166,10 +172,10 @@ dialog.ask{width:min(360px,calc(100% - 36px));height:fit-content;margin:auto;pad
   </section>
   <section class="setup col">
     <div class="modes" id="modes" role="group" aria-label="Workout"></div>
-    <div class="sets" id="sets"></div>
     <p class="how" id="how"></p>
+    <div class="sets" id="sets"></div>
     <div class="map"><p><span id="mt"></span><span id="ms"></span></p><div class="strip" id="strip"></div>
-      <div class="keyl"><span class="pray">Prayer and focus</span><span class="work" id="kw">Work</span><span class="rest" id="kr">Rest</span><span class="vv">Spurgeon reading</span></div></div>
+      <div class="keyl"><span class="pray">Prayer and focus</span><span class="work" id="kw">Work</span><span class="rest" id="kr">Rest</span><span class="vv">Sermon playing</span></div></div>
     <p class="voice" id="voice"></p>
     <div class="dock"><button class="go" id="go">Start</button></div>
   </section>
@@ -179,7 +185,7 @@ dialog.ask{width:min(360px,calc(100% - 36px));height:fit-content;margin:auto;pad
 </main>
 <main id="ses" class="pray" hidden><div id="bg" class="plate"></div>
   <div class="col head"><button id="x">End</button><span id="stitle"></span><button id="rd" aria-pressed="false">Read</button></div>
-  <div class="col"><div class="strip live" id="live"></div></div>
+  <div class="col"><div class="strip live" id="live"></div><p id="stat"><i></i><span></span></p></div>
   <div class="col dial" id="dial"><p id="lab"></p><div class="num" id="num" role="timer"></div><p class="next" id="next"></p></div>
   <div class="col say" id="say"><p id="line"></p></div>
   <div class="col" id="txt" hidden></div>
@@ -218,10 +224,16 @@ const nice=t=>t.replace(/^\/ /,"").replace(/ \/ /g,"\n").replace(/(^|[\s(—“�
 const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
 const MOVES=[["squats","Squats"],["pushups","Push-ups"],["lunges","Lunges"],["plank","Plank"],["mountain","Mountain climbers"],["situps","Sit-ups"]];
-const HOW={walk:"Walk, ruck or run. The sermon fills the time you have, and a cue tells you when to turn for home.",
- rounds:"Circuits, the bag, intervals. A bell starts and ends each round, and the voice keeps to it.",
- lift:"Tap when your set is done. Spurgeon reads through your rest, then goes quiet when you lift.",
- listen:"No workout. Commute, work with your hands, or sit still and read along."};
+/* One plain line before Start: when he works, when he rests, when he hears the sermon. */
+const span=s=>s<60?s+" seconds":s%60?mmss(s):s/60+(s===60?" minute":" minutes");
+function plain(B){const m=cfg.mode,W=span(cfg.work),R=span(cfg.rest),n=cfg.rounds;let t;
+  if(m==="walk")t=`${cfg.walk} minutes with no rests. The sermon plays as you go, and a voice says when to turn for home.`;
+  else if(m==="listen")t="No workout and no rests. Just the sermon.";
+  else if(m==="lift")t=`Lift in quiet, then tap Set done. Rest ${span(cfg.lrest)} with the sermon playing. ${cfg.sets} sets.`;
+  else if(n<2||!cfg.rest)t=(n<2?`One round of ${W}`:`${n} rounds of ${W}`)+(cfg.rv==="rest"?". No rests, so no sermon. To hear it, add rests or choose Work.":" with no rests. The sermon plays the whole time.");
+  else if(cfg.rest<15&&cfg.rv==="rest")t=`Work ${W}, rest ${R}, ${n} rounds. That rest is too short for the sermon. Rest 15 seconds or more to hear it.`;
+  else t=cfg.rv==="work"||cfg.rest<10?`Work ${W} with the sermon playing. Rest ${R} in quiet. ${n} rounds.`:cfg.rv==="rest"?`Work ${W} in quiet. Rest ${R} with the sermon playing. ${n} rounds.`:`Work ${W}, rest ${R}, ${n} rounds. The sermon plays through both.`;
+  if(D&&voiced(B)&&sum(edition(voiced(B)))<voiced(B)-90)t+=" This runs longer than the sermon, so the last part is quiet.";return t}
 let cfg=Object.assign({mode:"walk",walk:15,listen:15,work:180,rest:60,rounds:5,moves:"own",rv:"work",sets:12,lrest:90},store.get("cfg2",{}));cfg.walk=Math.min(40,cfg.walk);cfg.listen=Math.min(40,cfg.listen);
 let done=store.get("done",{}),day=1,D=null,cache={};
 const secs=u=>u.split(/\s+/).length/2.55+.35;
@@ -245,7 +257,7 @@ function plan(){const m=cfg.mode,B=[],o=sum(D.open)+1,c=sum(D.focus)+sum(D.close
     const v=cfg.rv!=="rest",n=cfg.moves==="circuit"?(cfg.work>=120?4:1):0;
     if(n)for(let j=0;j<n;j++){const mv=MOVES[(n>1?j:r-1)%(n>1?4:6)];B.push({k:"work",src:v?"read":null,dur:cfg.work/n,label:"Round "+r+" of "+cfg.rounds,move:mv,r,first:!j})}
     else B.push({k:"work",src:v?"read":null,dur:cfg.work,label:"Round "+r+" of "+cfg.rounds,r,first:true});
-    if(r<cfg.rounds&&cfg.rest)B.push({k:"rest",src:cfg.rv!=="work"?"read":null,dur:cfg.rest,label:"Rest",r})}
+    if(r<cfg.rounds&&cfg.rest)B.push({k:"rest",src:cfg.rv!=="work"&&cfg.rest>=(cfg.rv==="rest"?15:10)?"read":null,dur:cfg.rest,label:"Rest",r})}
   if(m==="lift")for(let s=1;s<=cfg.sets;s++){B.push({k:"work",src:null,tap:true,est:40,label:"Set "+s+" of "+cfg.sets,r:s,first:true});
     if(s<cfg.sets)B.push({k:"rest",src:"read",dur:cfg.lrest,label:"Rest",r:s})}
   B.push({k:"pray",src:"close",label:"Daily focus and closing prayer",est:c});return B}
@@ -259,19 +271,19 @@ const im=(n,t)=>`img/${t?"t":""}${String(n).padStart(2,"0")}.jpg?2`;
 const SETS={walk:[["walk","Time",10,40,5,v=>v+" min"]],listen:[["listen","Time",10,40,5,v=>v+" min"]],
  rounds:[["work","Work",20,600,0,mmss],["rest","Rest",0,180,0,v=>v?mmss(v):"None"],["rounds","Rounds",1,30,1,v=>v]],
  lift:[["sets","Total sets",3,30,1,v=>v],["lrest","Rest between sets",30,240,15,mmss]]};
-const PICKS={rounds:[["moves","Moves",[["own","My own"],["circuit","Call them"]]],["rv","Spurgeon reads",[["work","Work"],["rest","Rest"],["both","Both"]]]]};
+const PICKS={rounds:[["moves","Moves",[["own","My own"],["circuit","Call them"]]],["rv","Sermon plays",[["work","Work"],["rest","Rest"],["both","Both"]]]]};
 const btns=(k,o,v)=>o.map(([a,b])=>`<button data-k="${k}" data-v="${a}" aria-pressed="${a===v}">${b}</button>`).join("");
-function strip(B,live){return B.map((b,i)=>`<i class="${b.k}${b.src&&!live?" v":""}" style="flex:${bl(b)} 0 0">${live?"<u></u>":""}</i>`).join("")}
+function strip(B,live){return B.map((b,i)=>`<i class="${b.k}${b.src==="read"&&!live?" v":""}" style="flex:${bl(b)} 0 0">${live?"<u></u>":""}</i>`).join("")}
 function setup(){store.set("cfg2",cfg);const m=cfg.mode;
   $("modes").innerHTML=btns("mode",[["walk","Walk"],["rounds","Rounds"],["lift","Lift"],["listen","Listen"]],m);
-  $("how").textContent=HOW[m];
+  $("how").textContent=plain(D?plan():[]);
   $("sets").innerHTML=SETS[m].map(([k,l,,,,f])=>`<div class="row"><span>${l}</span><span class="step"><button data-s="${k}" data-d="-1" aria-label="Less: ${l}">−</button><output>${f(cfg[k])}</output><button data-s="${k}" data-d="1" aria-label="More: ${l}">+</button></span></div>`).join("")+
    (PICKS[m]||[]).map(([k,l,o])=>`<div class="row"><span>${l}</span><span class="pick" role="group" aria-label="${l}">${btns(k,o,cfg[k])}</span></div>`).join("");
   $("kw").textContent={walk:"Walk",listen:"Listen",lift:"Lift",rounds:"Work"}[m];$("kr").hidden=m==="walk"||m==="listen";
   if(!D)return;const B=plan(),v=fit(edition(voiced(B)),voiced(B));
-  $("mt").textContent=(m==="lift"?"About ":"")+Math.round(total(B)/60)+" min in all";$("ms").textContent=Math.max(1,Math.round(Math.min(voiced(B),sum(v))/60))+(D.short.length&&edition(voiced(B))===D.short?" min short retelling":" min of sermon");
+  $("mt").textContent=(m==="lift"?"About ":"")+Math.round(total(B)/60)+" min in all";$("ms").textContent=!voiced(B)?"No sermon":Math.max(1,Math.round(Math.min(voiced(B),sum(v))/60))+(D.short.length&&edition(voiced(B))===D.short?" min short retelling":" min of sermon");
   $("strip").innerHTML=strip(B);
-  const rec=v.every(p=>p.f);$("voice").textContent=rec?(edition(voiced(B))===D.short?"This one is too short for the sermon itself, so you get a short retelling. Add time to hear it in his own words.":"Recorded narration. Headphones in."):"This one uses your phone's own voice for now. Keep the screen on.";}
+  const rec=v.every(p=>p.f);$("voice").textContent=!voiced(B)?"":rec?(edition(voiced(B))===D.short?"This one is too short for the sermon itself, so you get a short retelling. Add time to hear it in his own words.":"Recorded narration. Headphones in."):"This one uses your phone's own voice for now. Keep the screen on.";}
 let early=0;const first=()=>{const t=voiced(plan()),p=fit(edition(t),t)[0];return p&&p.f};
 async function pickDay(n,top){day=n;const x=DAYS[n-1];$("art").style.backgroundImage=`url(${im(n)})`;$("art").style.backgroundPosition=(ART[n]||[""])[0];$("art").parentNode.classList.toggle("high",n>5&&!!ART[n]);$("art").setAttribute("aria-label",x.art);$("hday").textContent="Sermon "+n+" of "+DAYS.length;$("htitle").textContent=nice(x.hook);$("htitle").style.fontSize=x.hook.length>25?"clamp(60px,18.5vw,100px)":"";$("hcut").textContent="“"+nice(x.cut)+"”";$("hwhere").textContent=x.title+". "+x.where+".";
   $("list").innerHTML=DAYS.map(d=>`<li><button data-day="${d.n}" aria-current="${d.n===n}"><img src="${im(d.n,1)}" alt="" loading="lazy"><span><b>${esc(nice(d.hook))}</b><small>${esc(d.title)}, ${esc(d.ref)}</small></span><span class="s">${done["spurgeon:"+d.n]?"Done":""}</span></button></li>`).join("");
@@ -293,7 +305,7 @@ function note(e,x){log.push([+(S?S.t:0).toFixed(1),e,x])}
 function start(){const B=plan();const rt=voiced(B),pool=edition(rt).slice();
   S={B,i:-1,at:0,t:0,run:true,last:Date.now(),voice:null,cues:[],cue:false,pool,short:edition(rt)===D.short,q:[],qi:0,ui:0,src:null,heard:0,wait:false,f1:(fit(pool,rt)[0]||{}).f,quiet:false,rec:[...D.open,...D.focus,...D.close,...fit(pool,rt)].every(p=>p.f)};
   ["bell","bells","tick"].forEach(n=>blob("audio/"+n+".mp3").catch(()=>{}));
-  if(S.rec)(async()=>{const me=S;for(const u of new Set([...D.open,...fit(pool,rt)].map(p=>p.f))){if(S!==me)return;try{await blob(u)}catch(e){}}})();
+  if(S.rec)(async()=>{const me=S;for(const u of new Set([D.open[0].f,...["cool","end",...CUES[cfg.mode],...(cfg.mode==="rounds"?S.B.filter(b=>b.first&&b.r<=10).map(b=>"round"+b.r):[])].map(c=>"audio/cue-"+c+".mp3"),...[...D.open,...fit(pool,rt)].map(p=>p.f)])){if(S!==me)return;try{await blob(u)}catch(e){}}})();
   $("bg").style.backgroundImage=`url(${im(day)})`;$("bg").style.backgroundPosition=(ART[day]||[])[1]||"";$("stitle").textContent=DAYS[day-1].title;$("live").innerHTML=strip(B,true);$("pp").innerHTML=PAUSE;
   aB.src="audio/bed.mp3";aB.play().catch(()=>{});aV.src="audio/bed.mp3";aV.play().then(()=>{if(S&&!S.voice)aV.pause()}).catch(()=>{});
   hit("start/"+cfg.mode,"start/"+sn(),S.rec?"voice/recorded":"voice/phone");show("ses");reading(false);media();lockOn();clearInterval(timer);timer=setInterval(tick,100);enter(0)}
@@ -306,25 +318,32 @@ function remain(){const b=cur();return b.dur?b.dur-S.at:Infinity}
 function timeAhead(){let t=0;for(let i=S.i;i<S.B.length;i++){const b=S.B[i];if(b.src==="read")t+=i===S.i?Math.max(0,b.dur-S.at):b.dur}return cfg.mode==="rounds"||cfg.mode==="lift"?t*.93:t}
 function refit(){S.q=fit(S.pool,timeAhead());S.qi=0;S.ui=0}
 function enter(i){if(i>=S.B.length){finish();return}
-  const prev=S.B[S.i];S.i=i;S.at=0;S.turned=false;S.quiet=false;const b=cur();$("ses").className=b.k+($("txt").hidden?"":" read");note("block",b.label+(b.move?" "+b.move[1]:""));
+  const prev=S.B[S.i];S.i=i;S.at=0;S.turned=false;S.quiet=false;S.hold=false;const b=cur();$("ses").className=b.k+($("txt").hidden?"":" read");note("block",b.label+(b.move?" "+b.move[1]:""));
   if(b.src==="open"){S.q=D.open;S.qi=S.ui=0;S.src="open"}
   else if(b.src==="close"){cancelVoice();S.q=[...D.focus,...D.close];S.qi=S.ui=0;S.src="close";if(cfg.mode!=="listen")cues("bells","cue-cool")}
   else if(b.src==="read"&&S.src!=="read"){S.src="read";refit()}
   if(b.k==="work"&&cfg.mode!=="listen"){const c=[b.first||!prev||prev.k!=="work"?"bell":"tick"];
-    if(cfg.mode==="rounds"){if(b.first)c.push(b.r===cfg.rounds&&b.r>1?"cue-last":b.r<=10?"cue-round"+b.r:"");if(b.move)c.push("cue-"+b.move[0])}
-    if(cfg.mode==="lift"&&b.r>1)c.push("cue-ready");cues(...c)}
-  if(b.k==="rest")cues("bells",b.src?"":"cue-rest");
+    if(cfg.mode==="rounds"){if(b.first)c.push(b.r===cfg.rounds&&b.r>1?"cue-last":b.r<=10?"cue-round"+b.r:"");if(b.move)c.push("cue-"+b.move[0]);if(b.first&&!b.src)c.push(quietCue())}
+    if(cfg.mode==="lift")c.push(b.r===1?"cue-firstset":b.r===cfg.sets?"cue-lastset":"cue-ready",b.r>1&&quietCue());cues(...c)}
+  if(b.k==="rest")cues("bells",restCue(b));
   $("set").hidden=cfg.mode!=="lift"||b.k==="pray";$("ses").classList.toggle("hasset",!$("set").hidden);$("set").textContent=b.tap?"Set done":"Start next set";
   paint();pump()}
+/* Spoken at each change, so a man with the phone in his pocket knows whether the quiet is on purpose. They name the sermon, never the preacher.
+   Each is chosen by what will really happen next: no promise of more sermon once it has run out. */
+function quietCue(){const n=ahead();return !n?(S.i===S.B.length-2||cur().move&&cur().r===cfg.rounds?"cue-after":""):!voiced(S.B)||!more()?"":S.begun?"cue-backrest":"cue-startrest"}
+function restCue(b){if(!voiced(S.B)||!more()||b.dur<8)return "cue-rest";const k=b.src?(cfg.rv==="both"&&cfg.mode==="rounds"?"goes":S.begun?"back":"here"):"next",first=!S.told;S.told=true;
+  return k==="goes"?(first?"cue-restgoes":"cue-rest"):k==="next"?(first?"cue-restpause":"cue-restnext"):"cue-rest"+k}
+const CUES={walk:["turn"],listen:[],rounds:["rest","last","after","restpause","restnext","restgoes","resthere","restback","startrest","backrest"],lift:["rest","ready","firstset","lastset","after","resthere","restback","backrest"]};
 function cues(...n){S.cues.push(...n.filter(Boolean));cuePump()}
 function cuePump(){if(!S||S.cue||!S.run||!S.cues.length)return;if(S.voice&&S.cues[0].startsWith("cue-"))return;
   const n=S.cues.shift();S.cue=true;note("cue",n);aC.src=urlOf("audio/"+n+".mp3");const me=S;S.cueEnd=Date.now()+4000;aC.play().catch(()=>{if(S===me)cueDone()})}
 function cueDone(){if(!S)return;S.cue=false;if(S.cues.length)cuePump();if(!S.cue)pump()}
 aC.addEventListener("ended",cueDone);
+aC.addEventListener("playing",()=>{if(S&&S.cue)S.cueEnd=Date.now()+((aC.duration||4)-aC.currentTime)*1000+1500});
 /* Start the next phrase only if it can finish before the next bell. */
 function pump(){if(!S||!S.run||S.voice||S.cue||S.cues.length)return;const b=cur();if(!b.src)return;
   if(b.src!==S.src)return;const p=S.q[S.qi];
-  if(!p){if(!b.dur){if(S.src==="open"&&S.rec&&!ready())return;enter(S.i+1)}else if(!S.quiet){S.quiet=true;note("quiet","sermon finished");paint()}return}
+  if(!p){if(!b.dur){if(S.src==="open"&&S.rec&&!ready())return;enter(S.i+1)}else if(!S.quiet){S.quiet=true;note("quiet","sermon finished");if(!S.over){S.over=true;if(S.i<S.B.length-2||remain()>10)cues("cue-end")}paint()}return}
   const d=p.d[S.ui];if(b.dur&&S.at>1&&d>remain()+1.2){if(!S.hold){S.hold=true;note("hold",+remain().toFixed(1))}return}
   S.hold=false;speak(p,S.ui)}
 /* Slow signal: hold here at the end of the prayer, up to 45 seconds, instead of starting a silent walk. */
@@ -332,7 +351,7 @@ function ready(){const f=S.f1;if(!f||S.gave||(blobs[f]&&blobs[f].url))return tru
   if(!S.w0){S.w0=Date.now();const me=S;note("wait",f);blob(f).catch(()=>{me.gave=true});$("line").textContent="Loading the sermon. Your clock starts when it's ready."}
   return Date.now()-S.w0>45000}
 const held=()=>S.wait&&(cfg.mode==="walk"||cfg.mode==="listen"||!cur().dur);
-function speak(p,u){S.wait=false;S.voice={p,u,d:p.d[u],t0:Date.now()};note("say",p.u[u].slice(0,40));line(p,u);
+function speak(p,u){S.wait=false;if(S.src==="read")S.begun=true;S.voice={p,u,d:p.d[u],t0:Date.now()};note("say",p.u[u].slice(0,40));line(p,u);
   if(S.rec){const s=p.s[u][0];if(S.file!==p.f){const u=blobs[p.f]&&blobs[p.f].url,me=S,v=S.voice;
       if(!u){S.file=null;aV.pause();S.wait=true;note("wait",p.f);if(held())$("line").textContent="Loading the next part. The clock is waiting for it.";blob(p.f).then(()=>{if(S===me&&S.voice===v){v.t0=Date.now();S.wait=false;line(p,S.voice.u);speakRec(p,s)}}).catch(()=>{if(S===me&&S.voice===v&&S.run){S.wait=false;$("line").textContent="Lost the signal. Press play to try again.";toggle()}});return}}
     speakRec(p,s)}
@@ -359,7 +378,7 @@ function tick(){if(!S)return;const now=Date.now(),dt=Math.min(5,(now-S.last)/100
    Stop the clock too and say so. If the phone hands the sound back, carry on by itself. */
 function outside(now){const v=S.voice;if(!S.rec||!v||S.file!==v.p.f||!aV.paused||aV.ended||aV.seeking){S.out=0;return}
   if(!S.out){S.out=now;return}if(now-S.out<700)return;
-  S.out=0;S.ext=true;S.run=false;note("outside",v.p.u[v.u].slice(0,30));aC.pause();face();$("line").textContent="Your phone stopped the sound, so the clock stopped too. Press play to carry on."}
+  S.out=0;S.ext=true;S.run=false;note("outside",v.p.u[v.u].slice(0,30));aC.pause();face();stat();$("line").textContent="Your phone stopped the sound, so the clock stopped too. Press play to carry on."}
 for(const a of [aV,aB])a.addEventListener("play",()=>{if(S&&S.ext&&!S.run)toggle()});
 /* Skip ahead: on a walk or while listening it moves on one paragraph. In rounds and lifting it goes to the next part of the workout. */
 function skip(){if(!S)return;const b=cur(),p=S.q[S.qi],flow=cfg.mode==="walk"||cfg.mode==="listen";
@@ -371,8 +390,8 @@ function advance(){if(!S)return;S.cues=[];const b=cur();if(b.src!=="read"||cfg.m
 function again(){if(!S||!S.src)return;const v=S.voice;cancelVoice();if(v&&(Date.now()-v.t0<2500)&&v.u)S.ui=v.u-1;else if(!v&&S.ui)S.ui--;S.hold=false;if(!S.run)toggle();else if(cur().src)pump();else{const p=S.q[S.qi];if(p)speak(p,S.ui)}}
 function face(){$("pp").innerHTML=S.run?PAUSE:PLAY;$("pp").setAttribute("aria-label",S.run?"Pause":"Play");try{navigator.mediaSession.playbackState=S.run?"playing":"paused"}catch(e){}}
 function toggle(){if(!S)return;S.run=!S.run;S.last=Date.now();S.out=0;if(S.run&&S.ext&&S.voice)line(S.voice.p,S.voice.u);S.ext=false;face();
-  if(S.run){aB.play().catch(()=>{});if(S.cue)aC.play().catch(cueDone);const v=S.voice;if(v){if(S.rec){S.file===v.p.f?aV.play().catch(()=>{}):speak(v.p,v.u)}else speak(v.p,v.u)}else{cuePump();pump()}lockOn()}
-  else{aB.pause();aC.pause();if(S.rec)aV.pause();else{const v=S.voice;S.voice=null;speechSynthesis.cancel();S.voice=v}}}
+  if(S.run){aB.play().catch(()=>{});if(S.cue)S.cueEnd=Date.now()+4000,aC.play().catch(cueDone);const v=S.voice;if(v){if(S.rec){S.file===v.p.f?aV.play().catch(()=>{}):speak(v.p,v.u)}else speak(v.p,v.u)}else{cuePump();pump()}lockOn()}
+  else{aB.pause();aC.pause();if(S.rec)aV.pause();else{const v=S.voice;S.voice=null;speechSynthesis.cancel();S.voice=v}}stat()}
 function halt(){clearInterval(timer);S=null;for(const a of [aV,aC,aB])a.pause();try{speechSynthesis.cancel()}catch(e){}try{wake&&wake.release()}catch(e){}wake=null}
 
 /* ---------- session screen ---------- */
@@ -383,7 +402,24 @@ function lay(t){const e=$("line"),over=()=>e.scrollHeight>e.clientHeight+2;parts
   e.style.fontSize=Math.min(f,20)+"px";const w=t.split(" ");for(let n=2;n<9;n++){const k=Math.ceil(w.length/n),c=[];for(let i=0;i<w.length;i+=k)c.push(w.slice(i,i+k).join(" "));if(c.every(x=>{e.textContent=x;return !over()})||n===8){parts=c;e.textContent=c[0];return}}}
 function turn(){const v=S&&S.voice;if(!parts||!v)return;const s=v.p.s&&v.p.s[v.u],x=s?(aV.currentTime-s[0])/(s[1]-s[0]):(Date.now()-v.t0)/1000/v.d,c=parts[Math.max(0,Math.min(parts.length-1,Math.floor(x*parts.length)))];if($("line").textContent!==c)$("line").textContent=c}
 function line(p,u){lay(nice(p.u[u]));if(!$("txt").hidden)hilite()}
-function paint(){const b=cur(),rem=b.dur?b.dur-S.at:b.tap?S.at:Math.max(0,b.est-S.at);
+/* Is there sermon left after the line being read now? */
+function more(){if(S.src!=="read")return S.pool.length>0;const v=S.voice;return v?S.ui<v.p.u.length-1||S.pool.indexOf(v.p)<S.pool.length-1:!!S.q[S.qi]}
+/* The next part of the workout that carries the sermon: seconds until it starts, and whether a tap (Set done) comes first. */
+function ahead(){let t=remain(),tap=!!cur().tap;for(let i=S.i+1;i<S.B.length;i++){const b=S.B[i];if(b.src==="read")return {t,tap,i};t+=b.dur||0;tap=tap||!!b.tap}return null}
+function status(){const b=cur(),v=S.voice,n=ahead();
+  if(!S.run)return [0,S.ext?"Sound stopped":"Workout paused"];
+  if(S.wait||S.src==="open"&&S.w0&&!v&&b.src==="open")return [0,"Sermon loading"];
+  if(b.src==="close"){const p=S.q[S.qi];return [1,p&&D.focus.includes(p)?"Daily focus playing":"Prayer playing"]}
+  if(b.src==="open")return [1,"Prayer playing."+(!n?"":n.i===1?" Sermon is next.":" Sermon starts at your first rest.")];
+  if(v)return [1,S.src==="read"?"Sermon playing":"Prayer playing"];
+  if(!voiced(S.B))return [0,"No sermon in this workout"];
+  if(!more())return [0,"Sermon finished"];
+  if(b.src==="read"&&!S.hold)return [1,"Sermon playing"];
+  if(!n)return [0,"No more sermon. Prayer is next."];
+  if(n.tap)return [0,S.begun?"Sermon paused, back when you rest":"Sermon starts when you rest"];
+  return [0,(S.begun?"Sermon paused, back in ":"Sermon starts in ")+mmss(n.t)]}
+function stat(){const [on,t]=status(),e=$("stat");e.className=on?"on":"";if(e.lastChild.textContent!==t){e.lastChild.textContent=t;note("status",t.replace(/ in \d.*/," in"))}}
+function paint(){stat();const b=cur(),rem=b.dur?b.dur-S.at:b.tap?S.at:Math.max(0,b.est-S.at);
   $("sk").textContent=S.src==="read"&&S.quiet&&!S.q[S.qi]&&(cfg.mode==="walk"||cfg.mode==="listen")?"Go to prayer":"Skip ahead";
   $("lab").textContent=b.move?b.move[1]:b.label;$("num").textContent=b.tap?mmss(Math.floor(S.at)):mmss(rem);
   const n=S.B[S.i+1];$("next").textContent=b.move?b.label+(n?". Next: "+(n.move?n.move[1]:n.k==="pray"?"prayer":n.label.toLowerCase()):""):!n?"":n.move?"Next: "+n.move[1]:n.k==="pray"?"Then a short focus and prayer":b.k==="pray"&&S.i===0?"Get moving. Next: "+n.label.toLowerCase():"Next: "+n.label.toLowerCase();
