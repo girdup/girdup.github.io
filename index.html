@@ -139,7 +139,7 @@ h1,h2,h3,p{margin:0}
 .hint{color:var(--quiet);font-size:15px;margin-bottom:28px}
 #fin .pick{margin:10px 0}#fin .pick button{flex:1}#fin label{font-weight:700}
 #fb{display:block;width:100%;min-height:96px;border:1px solid #4b4b4b;border-radius:0;padding:13px;background:#141414;color:var(--ink);font:500 16px/1.45 "Hanken Grotesk",Arial,sans-serif}
-#fbk h2{margin-bottom:14px}#fbk label{display:block;margin-top:16px;font-weight:700}#fbk .pick{margin:10px 0}#fbk .pick button{flex:1}#fbk .alt{background:var(--ink);color:#0a0a0a;min-height:60px;font-size:18px}#fbk .alt:disabled{opacity:.6}#fout{min-height:24px;margin:12px 0 20px;color:var(--ink)}
+#fbk h2{margin-bottom:14px}#fbk [hidden]{display:none}#fbk label{display:block;margin-top:16px;font-weight:700}#fbk .pick{margin:10px 0}#fbk .pick button{flex:1}#fbk .alt{background:var(--ink);color:#0a0a0a;min-height:60px;font-size:18px}#fbk .alt:disabled{opacity:.6}#fout{min-height:24px;margin:12px 0 20px;color:var(--ink)}
 #fbk textarea,#fbk input{display:block;width:100%;margin-top:8px;padding:12px;background:var(--soft);color:var(--ink);border:1px solid #4b4b4b;border-radius:0;font:inherit;font-size:16px}#fbk textarea{min-height:120px}#fbk #cp{margin-top:22px}
 dialog{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:12px 0 40px;border:0;background:var(--paper);color:var(--ink);overflow:auto}
 dialog.ask{width:min(360px,calc(100% - 36px));height:fit-content;margin:auto;padding:24px 20px 20px;border:1px solid #4b4b4b}.ask::backdrop{background:#000b}.ask .big{font-size:52px}.ask p{margin-top:12px;color:var(--quiet)}
@@ -194,15 +194,15 @@ dialog.ask{width:min(360px,calc(100% - 36px));height:fit-content;margin:auto;pad
 </main>
 <main id="fin" hidden><div id="card" class="plate"><div class="bar"><span class="brand">Iron Pulpit</span><span id="fday"></span></div>
   <p class="big" id="fv"></p><p class="by" id="fby"></p><div class="tot" id="tot"></div></div><div class="col">
-  <button class="go" id="share">Share this sermon</button><p class="hint" id="shout" role="status">Send it to a man who needs it.</p>
+  <button class="go" id="share">Share this sermon</button><p class="hint" id="shout" role="status">Send it to someone who needs it.</p>
   <div id="fslot"><div id="fbk">
-    <h2 class="big">How was it?</h2>
-    <div class="pick" id="rate" role="group" aria-label="Rate it"></div>
-    <label for="fb">Tell us anything</label>
-    <textarea id="fb" maxlength="3000" placeholder="What hit home? What dragged? Did anything break?"></textarea>
+    <h2 class="big" id="fh">Did this sermon speak to you?</h2>
+    <div class="pick" id="rate" role="group" aria-labelledby="fh"></div>
+    <div id="ff"><label for="fb" id="flab"></label>
+    <textarea id="fb" maxlength="3000" placeholder="The sermon, the voice, the timer, anything."></textarea>
     <label for="who">Your name (optional)</label>
     <input id="who" maxlength="80" autocomplete="name">
-    <button class="alt" id="cp">Send feedback</button>
+    <button class="alt" id="cp">Send</button></div>
     <p class="hint" id="fout" role="status"></p>
   </div></div>
   <button class="alt" id="hm">Back to sermons</button>
@@ -430,33 +430,36 @@ function hilite(){const v=S.voice,q=S.q;const key=S.src+S.pool.length+q.length;i
   $("txt").querySelectorAll(".on").forEach(e=>e.classList.remove("on"));$("txt").querySelectorAll("mark").forEach(e=>e.replaceWith(...e.childNodes));
   if(!v)return;const p=$("txt").querySelector(`[data-i="${q.indexOf(v.p)}"]`);if(!p)return;p.classList.add("on");const s=p.querySelector(`[data-j="${v.u}"]`);const m=document.createElement("mark");m.append(...s.childNodes);s.append(m);s.scrollIntoView({block:"center",behavior:"smooth"})}
 
-const RATES=[["Hit home","Hit home"],["Fine","Fine"],["Dragged","Dragged"]];
+const RATES=[["Yes","Yes"],["Somewhat","Somewhat"],["No","No"]];
 let sum2="",rate="";
+/* One form, two places. After a workout: rate the sermon, with an optional box. From the home screen: just the box. */
+function resetForm(home){rate="";$("rate").innerHTML=btns("rate",RATES,"");$("rate").hidden=home;$("ff").hidden=false;$("fb").value=store.get("draft","");$("fout").textContent="";
+  $("fh").textContent=home?"Tell us what you think":"Did this sermon speak to you?";$("flab").textContent=home?"What should we fix or add?":"Anything confusing or broken? (optional)"}
 function finish(){const m=cfg.mode,t=S.t,h=S.heard,S0=S.short;hit("finish/"+m,"finish/"+sn());halt();done["spurgeon:"+day]=Date.now();store.set("done",done);const x=DAYS[day-1];
   const third=m==="rounds"?[cfg.rounds,"rounds"]:m==="lift"?[cfg.sets,"sets"]:[Object.keys(done).filter(k=>k.startsWith("spurgeon:")).length+" of "+DAYS.length,"sermons done"];
   $("tot").innerHTML=[[mmss(t),"total time"],[mmss(h),S0?"of sermon, retold":"of Spurgeon"],third].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join("");
-  $("fv").textContent="“"+nice(x.cut)+"”";$("fv").style.fontSize=x.cut.length>75?"clamp(38px,10.6vw,60px)":"";$("fby").textContent="Charles Spurgeon";$("fday").textContent="Sermon "+day+" of "+DAYS.length;$("card").style.backgroundImage=`url(${im(day)})`;$("shout").textContent="Send it to a man who needs it.";rate="";$("rate").innerHTML=btns("rate",RATES,"");$("fb").value=store.get("draft","");$("fout").textContent="";$("fslot").append($("fbk"));
+  $("fv").textContent="“"+nice(x.cut)+"”";$("fv").style.fontSize=x.cut.length>75?"clamp(38px,10.6vw,60px)":"";$("fby").textContent="Charles Spurgeon";$("fday").textContent="Sermon "+day+" of "+DAYS.length;$("card").style.backgroundImage=`url(${im(day)})`;$("shout").textContent="Send it to someone who needs it.";resetForm(false);$("fslot").append($("fbk"));
   sum2=`Iron Pulpit, sermon ${day}: ${x.title}\n${{walk:"Walk",rounds:"Rounds",lift:"Lift",listen:"Listen"}[m]}, ${mmss(t)}`;show("fin")}
 $("fb").value=store.get("draft","");$("who").value=store.get("who","");$("rate").innerHTML=btns("rate",RATES,"");
 $("fb").oninput=()=>store.set("draft",$("fb").value);
 /* With window.FB (the form's address) one tap sends it. Without it, the phone's own share menu opens with the words filled in. */
 $("cp").onclick=async()=>{const text=$("fb").value.trim(),who=$("who").value.trim(),out=$("fout"),b=$("cp");
-  if(!text&&!rate){out.textContent="Pick one of the three, or write a line first.";$("fb").focus();return}
-  store.set("who",who);const about=sum2||"Iron Pulpit, from the home screen",clear=m=>{store.set("draft","");$("fb").value="";rate="";$("rate").innerHTML=btns("rate",RATES,"");out.textContent=m};
-  if(window.FB){b.disabled=true;out.textContent="Sending";try{const q=await fetch(window.FB,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({name:who||"No name given",rating:rate||"None picked",message:text||"(no words, just the rating)",workout:about,_subject:"Iron Pulpit feedback"+(who?" from "+who:"")})});if(!q.ok)throw 0;hit("feedback/sent");clear("Sent. Thank you, brother.")}catch(e){out.textContent="That didn't go through. Your words are saved here. Check your signal and tap Send again."}b.disabled=false;return}
+  if(!text&&!rate){out.textContent=sum2?"Pick one of the three, or write a line first.":"Write a line first.";$("fb").focus();return}
+  store.set("who",who);const about=sum2||"Iron Pulpit, from the home screen",clear=m=>{store.set("draft","");$("fb").value="";rate="";$("rate").hidden=$("ff").hidden=true;$("fh").textContent="Thank you";out.textContent=m};
+  if(window.FB){b.disabled=true;out.textContent="Sending";try{const q=await fetch(window.FB,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({name:who||"No name given",rating:rate||(sum2?"None picked":"Not asked (home screen)"),message:text||"(no words, just the rating)",workout:about,_subject:"Iron Pulpit feedback"+(who?" from "+who:"")})});if(!q.ok)throw 0;hit("feedback/sent");clear("Your feedback was sent.")}catch(e){out.textContent="That didn't go through. Your words are saved here. Check your signal and tap Send again."}b.disabled=false;return}
   const t=[text,rate&&"Rating: "+rate,who&&"From: "+who,about].filter(Boolean).join("\n");
-  if(navigator.share){try{await navigator.share({text:t});hit("feedback/shared");clear("Thank you, brother.")}catch(e){if(e.name!=="AbortError")copy(t)}}else copy(t)};
+  if(navigator.share){try{await navigator.share({text:t});hit("feedback/shared");clear("")}catch(e){if(e.name!=="AbortError")copy(t)}}else copy(t)};
 async function copy(t){try{await navigator.clipboard.writeText(t);$("fout").textContent="Copied. Paste it into a text to whoever sent you this."}catch(e){$("fb").value=t;$("fb").select();$("fout").textContent="Selected above. Copy it into a text to whoever sent you this."}}
-$("fopen").onclick=()=>{sum2="";$("fout").textContent="";$("dslot").append($("fbk"));$("fdlg").showModal();$("fdlg").scrollTop=0;hit("feedback/opened")};
+$("fopen").onclick=()=>{sum2="";resetForm(true);$("dslot").append($("fbk"));$("fdlg").showModal();$("fdlg").scrollTop=0;hit("feedback/opened")};
 $("fx").onclick=()=>$("fdlg").close();
 $("share").onclick=async()=>{const x=DAYS[day-1],text="“"+nice(x.cut)+"” Charles Spurgeon",url="https://ironpulpit.com/?from=share";
   if(navigator.share){try{await navigator.share({title:"Iron Pulpit",text,url});hit("shared/"+sn())}catch(e){}return}
-  try{await navigator.clipboard.writeText(text+"\n"+url);$("shout").textContent="Copied. Paste it into a text.";hit("shared/"+sn())}catch(e){$("shout").textContent="Send him this link: ironpulpit.com"}};
+  try{await navigator.clipboard.writeText(text+"\n"+url);$("shout").textContent="Copied. Paste it into a text.";hit("shared/"+sn())}catch(e){$("shout").textContent="Send them this link: ironpulpit.com"}};
 $("hm").onclick=()=>{show("home");pickDay(Math.min(DAYS.length,(DAYS.find(d=>!done["spurgeon:"+d.n])||{n:1}).n))};
 $("go").onclick=()=>D&&start();$("x").onclick=()=>{if(!S)return;S.back=S.run;if(S.run)toggle();$("edlg").showModal()};
 const keep=()=>{$("edlg").close();if(S&&S.back&&!S.run)toggle()};$("ekeep").onclick=keep;$("edlg").oncancel=e=>{e.preventDefault();keep()};$("eend").onclick=()=>{$("edlg").close();left();halt();show("home")};$("rd").onclick=()=>reading($("txt").hidden);
 $("pp").onclick=toggle;$("sk").onclick=skip;$("set").onclick=advance;$("rew").onclick=again;
-document.addEventListener("click",e=>{const k=e.target.closest("[data-k]");if(k){if(k.dataset.k==="rate"){rate=k.dataset.v;hit("rated/"+rate.toLowerCase().replace(/ /g,"-"),"rated/"+sn()+"/"+rate.toLowerCase().replace(/ /g,"-"));$("rate").innerHTML=btns("rate",RATES,rate);return}cfg[k.dataset.k]=k.dataset.v;setup();return}
+document.addEventListener("click",e=>{const k=e.target.closest("[data-k]");if(k){if(k.dataset.k==="rate"){if(rate===k.dataset.v)return;rate=k.dataset.v;$("fout").textContent="";hit("rated/"+rate.toLowerCase().replace(/ /g,"-"),"rated/"+sn()+"/"+rate.toLowerCase().replace(/ /g,"-"));$("rate").innerHTML=btns("rate",RATES,rate);return}cfg[k.dataset.k]=k.dataset.v;setup();return}
   const s=e.target.closest("[data-s]");if(s){const [key,,lo,hi,st]=SETS[cfg.mode].find(x=>x[0]===s.dataset.s),d=+s.dataset.d,v=cfg[key];
     const step=st||(v+(d<0?-1:0)<60?(key==="rest"?5:10):v+(d<0?-1:0)<180?15:30);cfg[key]=Math.max(lo,Math.min(hi,v+d*step));const f=s.dataset.s+s.dataset.d;setup();const b=[...document.querySelectorAll("[data-s]")].find(b=>b.dataset.s+b.dataset.d===f);b&&b.focus({preventScroll:true});return}
   const d=e.target.closest("[data-day]");if(d)pickDay(+d.dataset.day,true)});
